@@ -10,7 +10,7 @@ const duration=(m:number)=>hours(m).trim()
 export const dateLabel=(t:number)=>stamp(t,zone,'short')
 export function frame(){
   return `<div class="lifeBar">
-    <a class="logo backSimple" href="/" title="Cây cuộc đời"><span class="mark">${icon('TreePalm',28)}${icon('Waves',28)}</span><strong>Life Sandbox</strong></a>
+    <a class="logo backSimple" href="./" title="Cây cuộc đời"><span class="mark">${icon('TreePalm',28)}${icon('Waves',28)}</span><strong>Life Sandbox</strong></a>
     <div id="topic"></div>
     ${btn('mine','Mô phỏng của tôi','Plus','primary')}
     ${btn('library','','Ellipsis','ghost','Mở ví dụ, lịch và các mô phỏng đã lưu')}

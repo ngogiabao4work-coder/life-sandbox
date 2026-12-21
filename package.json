@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/licenses.mjs",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/licenses.mjs",
     "start": "node server.mjs",
     "test": "node --test tests/*.test.ts",
     "e2e": "node tests/story.mjs && node tests/futures.mjs && node tests/simple.mjs && node tests/journey.mjs && node tests/living.mjs",

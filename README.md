@@ -2,7 +2,9 @@
 
 Thử một quyết định, tua lại và chọn hướng khác. Cây cuộc đời cho bạn xem những thay đổi về tâm trạng, các mối quan hệ, công việc và tài chính qua từng tháng trong thế giới 3D. Dữ liệu lưu trên trình duyệt của bạn.
 
-**[Tải Life Sandbox 4.0 cho Windows](https://github.com/ngogiabao4work-coder/life-sandbox/releases/download/v4.0.0/Life-Sandbox-4.0.0-Windows.zip)** · [Chạy từ mã nguồn](#mã-nguồn-và-chạy-lại-kiểm-định)
+**[Chơi ngay trên điện thoại và máy tính](https://ngogiabao4work-coder.github.io/life-sandbox/)** · [Tải bản Windows](https://github.com/ngogiabao4work-coder/life-sandbox/releases/download/v4.0.0/Life-Sandbox-4.0.0-Windows.zip) · [Chạy từ mã nguồn](#mã-nguồn-và-chạy-lại-kiểm-định)
+
+**Chơi trên web** — Mở liên kết và chọn một hành động để bắt đầu. Tiến độ lưu riêng trong từng trình duyệt trên từng thiết bị. Để chuyển cuộc đời từ máy tính sang điện thoại hoặc từ bản Windows sang web, chọn **… → Tải bản sao** ở nơi đang chơi, chuyển tệp sang thiết bị đích rồi chọn **… → Nhập lại** trong bản web.
 
 ![Một lời rủ rê từ Linh trong Life Sandbox 4.0](evidence/story.png)
 
@@ -110,5 +112,6 @@ npm start
 - `npm run dev` chạy Vite để phát triển. `npm run build` kiểm TypeScript và tạo dist. `Life Sandbox.cmd` dùng EXE nếu có, sau đó mới dùng máy chủ Node từ dist. Sau khi sửa mã, chạy lại build và `.\scripts\windows.ps1` để cập nhật EXE khi đã tắt các bản đang chạy.
 - `npm test` kiểm toán học và dữ liệu. `npm run e2e` chạy trình duyệt trong hồ sơ riêng. Để thử EXE, đặt `$env:LIFE_EXE = (Resolve-Path 'Life Sandbox 4.0\Life Sandbox.exe').Path` ở cùng cửa sổ PowerShell trước khi gọi e2e. `node tests/inspect.mjs` kiểm bố cục ở 8 kích thước. `npm run bench` đo hiệu năng. `.\scripts\clean.ps1` cài sạch ngoại tuyến từ cache và so từng tệp dist với bản dựng tại chỗ.
 - `node scripts/replay.mjs "life-run.json"` kiểm gói xuất ở Thử nhiều tình huống bằng đúng mã mô hình. `node scripts/score.mjs research.csv` tổng hợp phiếu khảo sát khi đã có dữ liệu.
+- GitHub Pages phục vụ nội dung của `dist` và tệp `.nojekyll` từ thư mục gốc nhánh `gh-pages`. Chạy `node tests/pages.mjs` để thử bản công khai bằng Chrome với chuột và cảm ứng mô phỏng. Có thể truyền URL kết thúc bằng dấu `/` làm tham số để thử bản dựng khác.
 - `.\scripts\package.ps1` tạo ZIP từ bản dựng Windows và mã nguồn, giải nén thử trong thư mục tạm, so từng tệp và kiểm nội dung EXE phục vụ qua cổng 4291. Nhật ký kiểm gói nằm ở thư mục evidence cạnh ZIP gốc.
 - Mã theo nhóm tại [src](src), [tests](tests), [scripts](scripts). Xem [sổ kiểm định và phạm vi](PROGRESS.md), [đối chiếu và kế hoạch thực địa](RESEARCH.md), [giấy phép thư viện](http://127.0.0.1:4184/LICENSES.txt).
