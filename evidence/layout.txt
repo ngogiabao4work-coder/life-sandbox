@@ -1,0 +1,8 @@
+1366 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":704,"actions":751}
+1920 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":1008,"actions":1046}
+1280 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":662,"actions":707}
+1024 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":704,"actions":751}
+820 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":627,"actions":899.828125}
+390 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":503,"actions":766.171875}
+360 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":448,"actions":660.921875}
+844 {"dims":[["#info",0,0],["header",0,0],["#stage",0,0],["footer",0,0]],"canvas":284,"actions":309.796875}

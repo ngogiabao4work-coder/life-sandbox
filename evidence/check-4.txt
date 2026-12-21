@@ -1,0 +1,143 @@
+added 32 packages in 21s
+
+> life-sandbox@4.0.0 check
+> npm run build && npm test && npm run e2e
+
+
+> life-sandbox@4.0.0 build
+> tsc --noEmit && vite build && node scripts/licenses.mjs
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 2382 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               0.90 kB │ gzip:   0.45 kB
+dist/assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2     13.09 kB
+dist/assets/brand-Nks-6POM.ico                               18.51 kB
+dist/assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2       20.77 kB
+dist/assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2   28.92 kB
+dist/assets/prospects.worker-Bwwusf5j.js                     32.36 kB
+dist/assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2      35.58 kB
+dist/assets/nunito-latin-wght-normal-BzFMHfZw.woff2          39.12 kB
+dist/assets/simulation.worker-3kswAMo2.js                   269.25 kB
+dist/assets/index-D57EcUkx.css                               58.64 kB │ gzip:  14.80 kB
+dist/assets/rolldown-runtime-Dl_DZoUm.js                      0.59 kB │ gzip:   0.35 kB
+dist/assets/sample-CHGcCYCn.js                                0.93 kB │ gzip:   0.69 kB
+dist/assets/cashflow-b2rumqYx.js                              2.28 kB │ gzip:   1.22 kB
+dist/assets/schedule-DlC6Evfx.js                              8.68 kB │ gzip:   3.94 kB
+dist/assets/cameras-DPjUoX4A.js                              10.59 kB │ gzip:   4.18 kB
+dist/assets/simple-B_oztGUA.js                               12.19 kB │ gzip:   5.54 kB
+dist/assets/futures-Cq-XYGbz.js                              24.30 kB │ gzip:  10.49 kB
+dist/assets/storylife-B8W87ayD.js                            77.98 kB │ gzip:  30.39 kB
+dist/assets/app-CcVyo4CJ.js                                  82.80 kB │ gzip:  31.71 kB
+dist/assets/kinematics-BTLzKa86.js                          199.19 kB │ gzip:  52.48 kB
+dist/assets/components-BOnyR_7c.js                          263.77 kB │ gzip:  76.58 kB
+dist/assets/index-D1fbM48W.js                               411.16 kB │ gzip: 108.88 kB
+
+✓ built in 957ms
+
+> life-sandbox@4.0.0 test
+> node --test tests/*.test.ts
+
+✔ Tốc độ bước, quay lại, tách đúng hai lượt, đọc sách và ngủ (6.1697ms)
+✔ Mốc phim thuộc đúng tuần, tăng dần và có đủ phần đi, làm và cuối tuần (17.3552ms)
+✔ 4.0 · Một lời kể tiếng Việt tạo hai hướng, nỗi lo và các ưu tiên có thể sửa (11.6263ms)
+✔ 4.0 · Cùng biến cố, cách ứng phó làm đổi tự tin và giờ luyện về sau (8.9829ms)
+✔ 4.0 · Tự sống, đi xa và gặp lại, không thay đổi ký ức nhánh cũ (16.1002ms)
+✔ 4.0 · Cùng lịch làm việc, xung đột có thể hàn gắn và cô đơn tích lũy (1.4181ms)
+✔ 4.0 · Gia đình, chi phí nuôi con, thời gian và tuổi về hưu (10.5251ms)
+✔ 4.0 · 200 cặp, đảo lựa chọn đảo đúng kết quả, giữ nguyên gốc (218.7025ms)
+✔ 4.0 · Đủ tình huống khác nhau sau 120 tháng theo 5 chiến lược (17.9955ms)
+✔ 4.0 · Cắt giảm nhân sự và tự tìm việc (0.7764ms)
+✔ 4.0 · Quãng đường liên tục qua các góc cua và bước chân đúng tốc độ (3.5683ms)
+✔ 4.0 · Nhập hồ sơ kiểu 3.0 và lưu phản hồi theo mốc (8.5993ms)
+✔ Ba tháng từ 1/3/2027 · thu chi và 66 ngày làm việc (104.6824ms)
+✔ Đổi hướng trong tháng 3, có chi ban đầu ở cả hai mốc và mất một lần lương (28.5152ms)
+✔ Hết tiền trước ngày nhận lương dù cuối kỳ dương, 31 tháng 1 năm nhuận (41.5001ms)
+✔ Cùng một mốc cho hai hoạt động, đi về, nghỉ, ngày trống và tua lại (12.44ms)
+✔ Gỡ mọi khoản tiền, đảo A và B, chặn ngày quá tải (25.8752ms)
+{
+  synthetic: true,
+  n: 6,
+  original: 4.166666666666667,
+  last: 4.333333333333333,
+  median: 3.1666666666666665
+}
+✔ Thời gian hiện trên bảng và chuyển động khớp cả hai lượt đi lại (5.613ms)
+✔ T11 IK, khóa chân, tua cùng thời điểm và tách trước khi biết (10.4001ms)
+✔ T13 hai nguồn, vùng phủ, chồng lấn, tạm dừng và thiếu (7.1488ms)
+✔ T14 kiểm tra liên kết vòng, đơn vị, số, ID và phiên bản (25.5806ms)
+✔ T15/T18 ICS UTF-8 và ghi điều chỉnh bất biến (5.8412ms)
+✔ G6 chuỗi giả lập 12 tuần, dự báo chỉ dùng quá khứ (0.8751ms)
+✔ T18 tổng tuần thay đổi cả lịch, sổ tiền và kỳ tiếp theo, giữ lịch gốc (46.3345ms)
+{ seed: 17, hits: 8073 }
+{ seed: 73, hits: 7999 }
+{ seed: 2027, hits: 8016 }
+✔ T01 65536 + 4096 dãy độc lập, A/B/C, 19 ca và xung đột (34.0055ms)
+✔ T02/T03 tách khe, đúng hạn, hai mục tiêu (1.8444ms)
+✔ T04 khoảng nửa mở và múi giờ (2.4267ms)
+✔ T05 thay tiền công (6.392ms)
+✔ T17 mốc cứu cuối, ngay sau mốc và đối chứng quét mọi đầu buổi (91.7667ms)
+✔ T02 khe liền chỉ bị chia khi nhận ca, nghỉ một lần và kiểm chéo số tiền chậm (1.455ms)
+✔ Bài chuyển giao · 57 giờ, 120 nghìn, mất Chủ nhật tuần 4 (7.2449ms)
+✔ T06 tối thiểu ca, xét tất cả lần chi, cả khoản đến hạn trước khi có thu (20.2381ms)
+✔ T07/T08 giải ngược lương và tiền thuê đến từng đồng (28.2558ms)
+✔ T06–08 sổ quỹ và đảo chiều (9.5308ms)
+✔ T09 15 năm theo sổ, có thu trễ, cùng sốc và đảo nhánh (94.3445ms)
+✔ T09–10 năm tình huống, ghép cặp và biên xác suất (29.9503ms)
+✔ T11/T16/T17 tua, thứ tự, khóa và thông báo muộn (6.0014ms)
+✔ 1000 lịch nhỏ theo seed 511, đối chứng tập con, khóa, đi lại và hai hạn (130.5095ms)
+✔ 12 giờ trong 3 buổi, đúng mốc và quá mốc một phút (16.7203ms)
+✔ Giờ trùng, sát nhau, làm xong, bỏ buổi và quá hạn (16.726ms)
+✔ Cây · hai quyết định cùng tháng, hồi phục đầy đủ, không ghi đè tổ tiên (16.5054ms)
+✔ Tua 10 năm theo năm hướng, giữ mọi mốc và cân đối sổ tiền (77.0966ms)
+✔ Tâm lý · áp lực ảnh hưởng khối lượng luyện tập, nghỉ ngơi hồi phục (0.7984ms)
+✔ Tình bạn · lời đáp đúng người, lỡ hẹn hai lần thì gọi trước, hàn gắn (1.003ms)
+✔ Hẹn hò, bỏ lỡ, chia tay, quay về thời điểm trước (1.0029ms)
+✔ Đổi nhà, du học, kinh doanh · phí đầu kỳ, cuộc gọi và mất nguồn thu (3.2605ms)
+✔ Kỹ năng, tốt nghiệp và cơ hội nhờ mối quan hệ (0.9713ms)
+✔ Tiếng Việt · nhận tuổi, câu hỏi, thu chi, ưu tiên gia đình (8.7741ms)
+✔ Tệp sai cấu trúc và cửa sổ cũ không phá bản đang có (3.1379ms)
+✔ Cảnh lấy đúng hành động, chuyển động và tuổi trên nhánh (2.8068ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.352
+
+> life-sandbox@4.0.0 e2e
+> node tests/story.mjs && node tests/futures.mjs && node tests/simple.mjs && node tests/journey.mjs && node tests/living.mjs
+
+3D animates, fork, comparison, social, shock, 10 years, rewind, reload OK
+Profile, relationships, separation, multi-save, layout, offline, write error OK
+PASS paired WebGL, eight viewports, clock, replay, cancel, rewind
+PASS examples, change direction, shock, reset, ledger
+PASS own choices, capacity validation, first shortfall, reload and edit
+PASS personal week, ICS, saved feedback and planner round trip
+PASS offline interaction and stale tab
+PASS mobile custom time-only choice, no commute
+PASS simple · entry, preview, insufficient time, skip, undo, reload, ICS
+PASS mobile · edit with progress, completion, switching goals and advanced tools
+PASS simultaneous tabs · stale update blocked
+PASS Di động · chọn ngày và tuần, toàn cảnh, chỉnh khung giờ
+PASS T11 · cảnh đôi và cùng mốc nhưng hai hoạt động
+PASS T01/T05 · A/B/C → mất buổi → 18 ca → xung đột
+PASS T09/T10 · hai chính sách, truy vết lượt xấu
+PASS T15/T18 · ICS 5 buổi, lưu, tải lại, chỉnh muộn, mở tuần kế
+PASS T13 · nhập trùng và thu hồi nguồn
+PASS T11 · tua, khóa, hoàn tác, làm lại, CSV, JSON
+PASS T09 · tái hiện gói 15 năm, đối chiếu lượt xấu nhất
+PASS T06–08 · biên lương và số ca để tránh âm
+PASS T07/T08/T16 · hòa vốn, tạo hồ sơ riêng, đổi đơn vị
+PASS T12 · đổi nhánh khi tính, hủy, tranh ghi và hủy giao dịch
+PASS G7 · mất và phục hồi WebGL, bàn phím
+PASS T12/T14 · hỏng bản mới nhất, khôi phục mốc trước, ghi và đọc lại
+PASS T12/T18 · tạm ngưng, chạy lại, chốt ngoại tuyến, giờ lẻ và tiền về thiếu
+PASS · sáu thời điểm, WebGL hoạt động
+PASS · lịch thiếu giờ, tua phim, ngắt khi đổi lịch, vườn tiến độ
+PASS · lưu trang phục và mưa, tạo lịch riêng, xem nhanh di động
+Offline clean install + UI + matching build files = 23

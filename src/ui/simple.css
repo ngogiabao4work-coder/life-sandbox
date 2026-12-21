@@ -1,0 +1,108 @@
+.backSimple,.returnSimple,.simple a{color:inherit;text-decoration:none}
+.returnSimple{display:block;padding:12px;color:var(--primary);font-weight:800}
+.simple{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(450px,37vw,580px);
+  grid-template-rows:66px minmax(0,1fr);
+  background:#fffefa;
+}
+.simpleBar{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;border-bottom:1px solid var(--line)
+}
+.simpleBar a{display:flex;align-items:center;gap:7px;color:#395b65;font-weight:730;padding:10px}
+.simpleBar a:hover,.simple #notice a{color:var(--primary);text-decoration:underline}
+.island{position:relative;overflow:hidden;background:#a9e4ee}
+.sceneTools{display:flex;align-items:center;gap:6px;position:absolute;bottom:20px;left:22px}
+.sceneTools>span{display:flex;border-radius:12px;background:#153847ed;color:#fffefa;box-shadow:0 4px 16px #183e5321}
+#sceneTime{font-size:.88rem;padding:10px 14px;line-height:20px;font-weight:750}
+#motion button{color:inherit;min-width:40px;height:40px}
+#motion button:hover{background:#255c70}
+#planner{display:flex;overflow:auto;padding:28px clamp(26px,3vw,58px);scrollbar-color:#9abeb6 transparent;scrollbar-width:thin}
+#paper{margin:auto;width:100%;max-width:466px}
+#sheet h1{font-size:clamp(1.45rem,2vw,1.8rem);outline:0}
+#sheet p{margin:8px 0 23px;color:#46616a;font-weight:600;line-height:1.48}
+#quick{display:grid;gap:17px}
+#quick label,#quick legend{font-size:.945rem;font-weight:770;color:var(--ink)}
+#quick input:not([type=checkbox]){min-height:46px;font-size:1rem;padding:10px 12px;color:#173844}
+#quick input::placeholder{color:#586f77;font-weight:530}
+#quick fieldset{border:0;padding:0;margin:0;min-width:0}
+#quick #availability{border:0;padding:0;margin:0;min-width:0}
+#availability summary{list-style:none;display:flex;align-items:center;gap:12px;background:#f0f5f4;padding:12px 14px;border-radius:12px;font-size:.9rem;color:#43636c}
+#availability summary::-webkit-details-marker{display:none}
+#availability summary b{display:block;color:var(--ink);font-size:1rem;margin-top:2px}
+#availability .modify{margin-left:auto;color:var(--primary);white-space:nowrap}
+#availability[open] .modify svg{transform:rotate(180deg)}
+#availability[open] fieldset{padding:14px 0 0}
+#quick legend{padding:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+fieldset .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.weekPick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 13px}
+.weekPick label{position:relative;cursor:pointer}
+.weekPick span{display:grid;place-items:center;border:1px solid #b6ceca;color:#48636b;height:43px;border-radius:11px;font-size:.9rem}
+.weekPick input{position:absolute;opacity:0}
+.weekPick input:checked+span{background:#116458;color:#fff;border-color:transparent}
+.weekPick input:focus-visible+span,.simple a:focus-visible{outline:3px solid #248cb9;outline-offset:2px}
+.weekPick label:hover span{border-color:#19574f;box-shadow:0 3px 6px #0f553c22}
+#quick .restore{display:flex;align-items:center;gap:9px}
+.answer,#notice:not(:empty){display:flex;align-items:center;gap:9px;color:#105e50;background:#e0f4ea;border-radius:12px;font-weight:730;padding:12px;font-size:.94rem}
+.answer.shortage,#notice:not(:empty){background:#ffedd6;color:#8a3a12}
+#notice:not(:empty){margin-bottom:18px;display:block}
+#sheet .wide{font-size:1rem;min-height:47px;overflow-wrap:anywhere}
+#sheet .wide.primary{min-height:51px}
+#quick .wide.primary{margin:0}
+.minorActions{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+#sheet .textlink{font-size:.92rem;min-height:40px}
+#sheet .line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#435d64;font-size:.93rem;font-weight:700;margin-top:7px}
+.line button{flex-shrink:0}
+.meter{height:8px;border-radius:8px;background:#dfece9;margin:4px 0 28px;overflow:hidden}
+.meter div{background:#0b8069;height:100%}
+#sheet h2{display:flex;align-items:center;gap:10px;font-size:1.16rem}
+.appointment{display:flex;align-items:center;gap:16px;margin:15px 0 21px;font-variant-numeric:tabular-nums}
+.appointment>div{display:grid;gap:3px}
+.appointment strong{font-size:1.3rem}
+.appointment span{font-weight:700;color:#345766}
+.appointment .calendarLeaf{border-radius:12px;overflow:hidden;text-align:center;gap:0;box-shadow:0 4px 13px #51290918;background:white}
+.calendarLeaf b{background:#b6461d;color:white;font-size:.8rem;padding:3px 10px}
+.calendarLeaf strong{font-size:1.65rem;padding:1px 0}
+#sheet details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+#sheet summary{color:#284e59;font-weight:800;cursor:pointer}
+#sheet ul{margin:6px 0 0;padding:0}
+#sheet li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.94rem;line-height:1.55;padding:10px 0;color:#41606a;font-variant-numeric:tabular-nums}
+#sheet li+li{border-top:1px solid var(--line)}
+#sheet li strong{color:var(--ink)}
+#sheet .undo{display:flex;margin:6px auto}
+.sampleNote{margin-bottom:10px;font-weight:750;color:var(--caution)}
+.simple.noScene{grid-template-columns:1fr}
+.simple.noScene .island{display:none}
+@media(max-height:760px){
+  .simple{grid-template-rows:56px minmax(0,1fr)}
+  #quick{gap:12px}
+  #sheet p{margin-bottom:16px}
+  #planner{padding-block:18px}
+}
+@media(max-width:830px){
+  .simple{display:block;overflow:auto}
+  .simpleBar{height:55px;padding:0 12px}
+  .simpleBar .logo strong{display:block;font-size:1.07rem}
+  .simpleBar .logo{gap:3px}
+  .simpleBar a{font-size:.86rem;gap:4px;padding:7px}
+  .island{height:clamp(155px,26dvh,285px)}
+  .island #scene,.island canvas{touch-action:pan-y}
+  .sceneTools{bottom:8px;left:10px;gap:4px}
+  #sceneTime{font-size:.76rem;padding:7px 9px}
+  #motion button{height:34px;min-height:34px;padding:6px}
+  #planner{overflow:visible;padding:21px max(16px,4vw)}
+  #sheet p{margin:6px 0 16px;font-size:.94rem}
+  #quick{gap:13px}
+  #quick input:not([type=checkbox]){padding:8px;min-height:43px}
+  #quick .pair{gap:9px}
+  .weekPick{gap:4px}
+  .weekPick span{height:40px}
+  .answer{font-size:.88rem}
+  .simple.noScene .island{display:none}
+}
+@media(max-width:355px){
+  .simpleBar a svg{display:none}
+  #quick .pair{grid-template-columns:1fr}
+}

@@ -1,0 +1,21 @@
+
+> life-sandbox@1.2.0 e2e
+> node tests/journey.mjs && node tests/living.mjs
+
+PASS Di động · chọn ngày và tuần, toàn cảnh, chỉnh khung giờ
+PASS T11 · cảnh đôi và cùng mốc nhưng hai hoạt động
+PASS T01/T05 · A/B/C → mất buổi → 18 ca → xung đột
+PASS T09/T10 · hai chính sách, truy vết lượt xấu
+PASS T15/T18 · ICS 5 buổi, lưu, tải lại, chỉnh muộn, mở tuần kế
+PASS T13 · nhập trùng và thu hồi nguồn
+PASS T11 · tua, khóa, hoàn tác, làm lại, CSV, JSON
+PASS T09 · tái hiện gói 15 năm, đối chiếu lượt xấu nhất
+PASS T06–08 · biên lương và số ca để tránh âm
+PASS T07/T08/T16 · hòa vốn, tạo hồ sơ riêng, đổi đơn vị
+PASS T12 · đổi nhánh khi tính, hủy, tranh ghi và hủy giao dịch
+PASS G7 · mất và phục hồi WebGL, bàn phím
+PASS T12/T14 · hỏng bản mới nhất, khôi phục mốc trước, ghi và đọc lại
+PASS T12/T18 · tạm ngưng, chạy lại, chốt ngoại tuyến, giờ lẻ và tiền về thiếu
+PASS · sáu thời điểm, WebGL hoạt động
+PASS · lịch thiếu giờ, tua phim, ngắt khi đổi lịch, vườn tiến độ
+PASS · lưu trang phục và mưa, tạo lịch riêng, xem nhanh di động

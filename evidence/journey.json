@@ -1,0 +1,20 @@
+{
+  "chrome": "159.0.8154.108",
+  "launcher": "Windows EXE",
+  "tests": [
+    "Di động · chọn ngày và tuần, toàn cảnh, chỉnh khung giờ",
+    "T11 · cảnh đôi và cùng mốc nhưng hai hoạt động",
+    "T01/T05 · A/B/C → mất buổi → 18 ca → xung đột",
+    "T09/T10 · hai chính sách, truy vết lượt xấu",
+    "T15/T18 · ICS 5 buổi, lưu, tải lại, chỉnh muộn, mở tuần kế",
+    "T13 · nhập trùng và thu hồi nguồn",
+    "T11 · tua, khóa, hoàn tác, làm lại, CSV, JSON",
+    "T09 · tái hiện gói 15 năm, đối chiếu lượt xấu nhất",
+    "T06–08 · biên lương và số ca để tránh âm",
+    "T07/T08/T16 · hòa vốn, tạo hồ sơ riêng, đổi đơn vị",
+    "T12 · đổi nhánh khi tính, hủy, tranh ghi và hủy giao dịch",
+    "G7 · mất và phục hồi WebGL, bàn phím",
+    "T12/T14 · hỏng bản mới nhất, khôi phục mốc trước, ghi và đọc lại",
+    "T12/T18 · tạm ngưng, chạy lại, chốt ngoại tuyến, giờ lẻ và tiền về thiếu"
+  ]
+}

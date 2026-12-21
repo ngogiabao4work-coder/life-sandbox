@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target":"ES2023", "module":"ESNext","moduleResolution":"bundler",
+    "allowImportingTsExtensions":true, "noEmit":true,"strict":true,
+    "erasableSyntaxOnly":true, "skipLibCheck":true, "types":["vite/client"],
+    "noUnusedLocals":true
+  },
+  "include":["src"]
+}

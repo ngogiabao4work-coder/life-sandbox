@@ -1,0 +1,170 @@
+{
+  "model": "1.0.0",
+  "node": "v26.13.0",
+  "os": "10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "ram": 34193223680,
+  "solveMs": {
+    "n": 30,
+    "median": 3.896,
+    "p95": 6.248,
+    "worst": 11.697
+  },
+  "repairMs": {
+    "n": 30,
+    "median": 2.955,
+    "p95": 4.72,
+    "worst": 6.155
+  },
+  "mc15yearsMs": {
+    "n": 30,
+    "median": 38.818,
+    "p95": 47.764,
+    "worst": 54.237
+  },
+  "frames": [
+    {
+      "width": 1366,
+      "scale": 1,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1366,
+      "scale": 1,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.6
+    },
+    {
+      "width": 1366,
+      "scale": 1.25,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.6
+    },
+    {
+      "width": 1366,
+      "scale": 1.25,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1366,
+      "scale": 1.5,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1366,
+      "scale": 1.5,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1.25,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1.25,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1.5,
+      "eco": false,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    },
+    {
+      "width": 1920,
+      "scale": 1.5,
+      "eco": true,
+      "n": 30,
+      "median": 5.4,
+      "p95": 5.5,
+      "worst": 5.5
+    }
+  ],
+  "chrome": "159.0.8154.108",
+  "coldMs": 862.5803000000001,
+  "warmMs": {
+    "n": 3,
+    "median": 296.7,
+    "p95": 706.715,
+    "worst": 706.715
+  },
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 (0x00001F03) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "before": {
+    "heap": 9392900,
+    "cpuSeconds": 2.205735,
+    "geometries": 76,
+    "textures": 29,
+    "calls": 247
+  },
+  "after": {
+    "heap": 9781316,
+    "cpuSeconds": 4.075639,
+    "geometries": 76,
+    "textures": 29,
+    "calls": 247
+  },
+  "editHudMs": {
+    "n": 30,
+    "median": 23.2,
+    "p95": 29,
+    "worst": 30.5
+  },
+  "cancelMs": {
+    "n": 30,
+    "median": 0.1,
+    "p95": 0.2,
+    "worst": 0.2
+  }
+}

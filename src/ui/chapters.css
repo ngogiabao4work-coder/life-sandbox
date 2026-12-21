@@ -1,0 +1,68 @@
+.storylife .s-chapter{padding-top:clamp(15px,3.6vh,34px)}
+.storylife .s-recap+.s-chapter{padding-top:16px}
+.storylife .s-chapter h1{font-size:clamp(1.44rem,1.96vw,1.87rem);line-height:1.23}
+.storylife .s-chapter p{font-size:1rem;line-height:1.47}
+.storylife .s-id strong{font-size:.97rem}
+.storylife .s-bar button{white-space:nowrap}
+.storylife .s-stage{overflow:hidden}
+.v-week{width:100%;color:var(--primary);border:1px solid #b0d4c7;background:#edf7f1;margin-top:6px}
+.v-tools{display:flex;align-items:center;justify-content:space-between;margin:9px 0}
+.v-tools button{font-size:.92rem;min-height:40px}
+.v-summary,.v-thought{border-radius:14px;padding:14px 16px;background:#fff1d9;color:#663d20;font-weight:690}
+.v-thought{margin:12px 0}
+.v-voice{margin:14px 0;padding:17px;background:#e7f4ed;border-radius:16px}
+.v-voice+.v-voice{background:#fff1df}
+@media(min-width:901px) and (max-width:1090px){
+  .storylife .s-dock .tool span{display:none}
+  .storylife .s-dock button{font-size:.82rem;padding:8px}
+}
+.v-voice h3{margin:6px 0 2px}
+.v-voice p{font-size:1.05rem;margin:7px 0}
+.v-voice button{margin-top:8px}
+.s-person details summary{font-size:.9rem;padding:6px 0}
+#v-photo{width:100%;height:clamp(95px,20vh,185px);object-fit:cover;border-radius:12px;margin:0 0 10px}
+.v-exit{pointer-events:auto}
+.s-cameras button.chosen{background:#166455;color:#fff;border-color:#fbf8ef}
+#s-side .s-hint{color:#335c55}
+.s-memory .s-actions{gap:6px;margin-top:12px}
+.s-memory .s-actions button{font-size:.9rem;padding:10px}
+.s-body .s-note{font-size:.9rem}
+#forecast{margin-top:16px}
+#forecast .scroll{margin-bottom:8px}
+#forecast td{white-space:normal}
+#weekGoal label{margin-top:12px}
+@media(max-height:800px) and (min-width:901px){
+  .storylife #s-side{padding-block:16px}
+  .storylife .s-chapter p{margin:9px 0 14px}
+  .storylife .s-choice{padding:11px 13px}
+  .storylife .s-stats{padding-bottom:10px}
+  .storylife .s-recap{margin-top:10px;padding:10px 12px}
+  .v-tools{margin:3px 0}
+}
+@media(max-width:900px){
+  .storylife .s-chapter{padding-top:12px}
+  .storylife .s-chapter p{font-size:.94rem;line-height:1.38;margin:6px 0 11px}
+  .storylife .s-chapter h1{font-size:1.3rem}
+  .storylife .s-id strong{font-size:.83rem}
+  .storylife .s-id{max-width:57%}
+  .s-cameras button{padding:6px}
+  .s-cameras svg{width:16px;height:16px}
+  .v-tools{margin:2px 0}
+  .s-dock button.tool span{display:none}
+  .s-dock button{font-size:.8rem;padding:7px}
+  .s-stage .v-exit{font-size:.82rem;padding:7px}
+  .storylife .s-id small{font-size:.72rem}
+}
+@media(max-width:560px){
+  .storylife{grid-template-rows:auto clamp(245px,34dvh,350px) auto}
+  .s-cameras{gap:3px}
+  #v-photo{height:106px}
+  .s-memory .s-actions{gap:4px}
+  .s-memory .s-actions button{font-size:.81rem;padding:8px 6px}
+  .s-cameras:has([data-go="jump:0"]){flex-wrap:wrap}
+  .s-cameras button{padding:6px}
+  .s-cameras svg{width:15px;height:15px}
+  .v-tools button{font-size:.86rem}
+  .storylife .s-id{max-width:calc(100% - 137px)}
+  .s-id strong,.s-id small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

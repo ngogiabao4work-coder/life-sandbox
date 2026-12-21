@@ -1,0 +1,200 @@
+.lives{
+  --cream:#fffefa;
+  --sea:#075f59;
+  --blue:#1959a2;
+  --rust:#a44216;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(400px,31vw,492px);
+  grid-template-rows:68px minmax(0,1fr);
+  background:var(--cream);
+}
+.lifeBar,.lifeRow,.lifeDate,.lifeDate label,.monthHeader,.lifeActivity,.lifeList,.dayStrip{
+  display:flex;align-items:center;gap:10px;
+}
+.lifeBar{
+  grid-column:1/-1;z-index:2;padding:0 22px;
+  border-bottom:1px solid var(--line);box-shadow:0 2px 7px #132e4010
+}
+.lifeBar .logo{padding-right:21px;border-right:1px solid var(--line)}
+#topic{margin-right:auto;min-width:0}
+.topicBtn{max-width:100%;background:none;border:0;font-size:1.06rem}
+.topicBtn span,.pathName span:last-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topicBtn small,.sampleFlag{font-weight:800;background:#e7f1ed;color:#246052;padding:3px 8px;border-radius:8px}
+.lifeBar>.primary{flex-shrink:0}
+.lifeStage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
+.worlds{position:relative;overflow:hidden;background:#a6dcdf}
+.divide{position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:var(--cream)}
+#pathLabels,#activities{
+  position:absolute;left:0;right:0;top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));pointer-events:none
+}
+#pathLabels>div,#activities>div{display:flex;justify-content:center;min-width:0}
+.pathName{
+  max-width:94%;pointer-events:auto;padding:7px 13px 7px 8px;border:0;
+  font-size:clamp(.94rem,1.17vw,1.14rem);font-weight:860;color:#163545;
+  background:var(--cream);border-radius:15px;box-shadow:0 4px 18px #142c4633
+}
+.pathName>svg{color:#47626a}
+.pathId{
+  display:inline-grid;place-items:center;flex:none;width:30px;height:30px;font-weight:900;
+  border-radius:10px;background:var(--blue);color:white;font-size:1rem
+}
+.path1{background:var(--rust)}
+#activities{top:auto;bottom:20px}
+.lifeActivity{
+  max-width:93%;background:#102f40f5;color:white;border-radius:14px;
+  padding:9px 15px;box-shadow:0 5px 16px #17252a2e;font-weight:810;overflow-wrap:anywhere;
+}
+.lifeActivity svg{color:#ffdc8a}
+.lifeActivity small{color:#e5f2ef;font-size:.83rem;text-align:center;font-weight:630}
+.lifeActivity span{text-align:center}
+#lifeDock{padding:15px clamp(20px,3vw,50px) 12px}
+.lifeDate{margin-right:auto;gap:4px}
+.lifeDate label{position:relative;font-size:1.04rem;color:var(--ink);cursor:pointer}
+.lifeDate input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.lifeDate input::-webkit-calendar-picker-indicator{position:absolute;width:100%;height:100%;cursor:pointer}
+.lifeDate label:focus-within{outline:3px solid #248cb9}
+#dayPlay button{min-height:40px;padding:8px 14px}
+#pauseLife{border-left:1px solid var(--line);padding-left:7px}
+.dayStrip{gap:17px;margin-top:10px}
+#hour{font-weight:880;font-size:1.3rem;min-width:65px;font-variant-numeric:tabular-nums}
+#hourRange{
+  margin:0;appearance:none;padding:0;height:28px;background:transparent;cursor:pointer;border:0;accent-color:var(--primary)
+}
+#hourRange::-webkit-slider-runnable-track{height:7px;border-radius:7px;background:linear-gradient(to right,var(--primary) var(--at),#d7e7e4 var(--at))}
+#hourRange::-webkit-slider-thumb{
+  appearance:none;background:var(--primary);width:20px;height:20px;margin-top:-7px;border:3px solid white;
+  box-shadow:0 2px 7px #1d3b4259;border-radius:50%
+}
+#hourMarks{position:relative;height:29px;margin:0 10px 0 92px}
+#hourMarks button{position:absolute;transform:translateX(-50%);font-size:.87rem;padding:5px 9px;color:#385e66;border:0;background:none}
+#hourMarks button:hover{background:#e1f3ee}
+#lifePanel{
+  border-left:1px solid var(--line);overflow:auto;min-width:0;padding:24px clamp(20px,1.95vw,32px);
+  scrollbar-width:thin;scrollbar-color:#a1c1bd transparent;display:flex;flex-direction:column;
+  font-variant-numeric:tabular-nums;
+}
+#lifePanel>*{flex-shrink:0}
+#lifePanel h1{font-size:1.49rem;outline:none}
+.monthHeader,.lifeRow{justify-content:space-between}
+.monthPick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:15px;background:#e9f1ee;border-radius:12px;padding:4px}
+.monthPick button{background:none;border:0;color:#34565a;padding:9px 0;font-size:.89rem;border-radius:9px}
+.monthPick button:hover{background:white}
+.monthPick .here,.monthPick .here:hover{background:var(--sea);color:white;box-shadow:0 2px 4px #123e4833}
+.lifeUntil{font-size:.86rem;color:#4b6970;margin:9px 0 14px;font-weight:670}
+.lifeMetric{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));align-items:center;gap:7px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.lifeMetric>span:first-child{display:flex;gap:7px;align-items:center;color:#365660;font-weight:750;overflow-wrap:anywhere}
+.lifeMetric:first-child{padding:5px 0 11px}
+.lifeMetric .pathId{justify-self:center}
+.lifeMetric strong{font-weight:850;font-size:1.01rem;color:var(--blue);text-align:center;overflow-wrap:anywhere;letter-spacing:-.012em}
+.lifeMetric strong+strong{color:var(--rust)}
+.lifeMetric strong.danger{color:#a72320}
+#lifePanel .meaning{
+  margin:19px 0 12px;font-size:1rem;line-height:1.5;color:#123f45;font-weight:740;text-wrap:pretty;overflow-wrap:anywhere
+}
+.shortCash{background:#fff0df;border:none;color:#823809;text-align:left;padding:10px;margin-top:6px;font-size:.88rem;gap:8px}
+.shortCash span:nth-child(2){flex:1}
+.changeNote{font-weight:760;color:#7a4313;margin:10px 0 2px}
+.tryActions{margin-top:auto;padding-top:8px}
+.tryActions button.wide{min-height:48px;font-size:.99rem}
+.trial{color:#76410a;border-color:#e6c796;background:#fff7e6}
+.trial:hover{background:#ffedc3;border-color:#e6c796;color:#673305}
+#lifePanel form{display:grid;gap:15px;margin-top:19px}
+#lifePanel label{font-size:.91rem;min-width:0;overflow-wrap:anywhere}
+#lifePanel input:not([type=checkbox]){min-height:44px}
+#lifePanel input[type=checkbox]{flex-shrink:0}
+#lifePanel .check{display:flex;gap:9px;align-items:center;margin:4px 0}
+#lifePanel .moreLife{margin:0;border:0;padding:0}
+#lifePanel .moreLife summary{padding:9px 12px;background:#edf5f3;border-radius:10px;font-size:.91rem}
+#lifePanel .moreLife summary small{margin-left:17px}
+.moreLife .lifePair,.moreLife>label,.moreLife>small{margin-top:12px}
+.submitLife{position:sticky;bottom:-1px;background:var(--cream);padding:7px 0}
+#lifePanel form .primary{flex:1;min-height:46px}
+#lifePanel form p,#lifePanel form h3{margin:0}
+#lifePanel h3{margin-top:25px}
+#lifePanel details{padding:12px 0;border-bottom:1px solid var(--line)}
+#lifePanel details summary{cursor:pointer;font-weight:760}
+.lifePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:end}
+.moneyNote{font-weight:800;color:var(--sea);margin-top:4px}
+.moneyNote+.lifePair{margin-top:7px}
+#lifeSetup [hidden]{display:none}
+#lifeSetup:has([name=noMoney]:checked)>.moneyNote,#lifeSetup:has([name=noMoney]:checked)>.lifePair,#lifeSetup:has([name=noMoney]:checked)>.lifePair+small{display:none}
+.lifeList{
+  justify-content:space-between;border:0;border-radius:0;padding:14px 3px;border-bottom:1px solid var(--line);
+  background:transparent;color:var(--ink);width:100%;text-decoration:none;font-weight:770;text-align:left;overflow-wrap:anywhere
+}
+.lifeList:hover{color:var(--primary)}
+.lifeList small{font-size:.8rem;max-width:52%}
+.formIssue:not(:empty){border-radius:10px;background:#fff0e3;color:#8b3b14;padding:10px}
+.formIssue:empty{display:none}
+.trialDays{list-style:none;margin:0;padding:0}
+.trialDays li{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:.94rem;overflow-wrap:anywhere}
+.trialDays b{flex:none}
+#lifeStatus:not(:empty){position:fixed;bottom:16px;left:16px;z-index:10;max-width:min(92%,450px);background:#143c44;color:white;border-radius:12px;padding:13px}
+#lifeStatus button{color:var(--ink)}
+.lives.noWebGL .worlds{background:#c1e7e1}
+@media(max-height:760px) and (min-width:851px){
+  .lives{grid-template-rows:56px minmax(0,1fr)}
+  #lifePanel{padding-block:14px}
+  .lifeMetric{padding:9px 0}
+  .lifeUntil{margin-bottom:7px}
+  .monthPick{margin-top:10px}
+  .tryActions{padding-top:0}
+  #lifeDock{padding-block:9px}
+}
+@media(max-width:1100px){
+  .lives{grid-template-columns:minmax(0,1fr) 378px}
+  .lifeBar{padding:0 14px;gap:7px}
+  .lifeBar .logo{padding-right:14px}
+  .pathName{font-size:.88rem;gap:6px}
+  .lifeMetric{font-size:.86rem}
+  .lifeMetric strong{font-size:.95rem}
+}
+@media(max-width:850px){
+  .lives{display:block;overflow:auto}
+  .lifeBar{height:57px}
+  .lifeBar .logo{border:0;padding:0}
+  .lifeBar .logo strong{display:none}
+  .topicBtn{font-size:.94rem;gap:4px;padding:8px 3px}
+  .lifeBar>.primary{padding:9px}
+  .lifeStage{grid-template-rows:clamp(270px,42dvh,470px) auto}
+  #scene.parallel,#scene.parallel canvas{touch-action:pan-y}
+  #pathLabels{top:10px}
+  #activities{bottom:10px}
+  .pathName{font-size:.84rem;padding:6px;max-width:94%}
+  .pathId{width:24px;height:24px;font-size:.84rem;border-radius:8px}
+  .lifeActivity{font-size:.86rem;gap:6px;padding:7px 10px}
+  .lifeActivity small{font-size:.76rem}
+  #lifeDock{padding:10px 16px;border-bottom:1px solid var(--line)}
+  #lifeDock .lifeRow{gap:4px}
+  .lifeDate{gap:0}
+  .lifeDate label{font-size:.94rem}
+  #dayPlay button{font-size:.84rem;padding:7px;gap:4px}
+  #pauseLife{padding-left:1px}
+  #hourMarks{margin-left:69px}
+  #hourMarks button{padding:4px 5px;font-size:.82rem}
+  #hour{min-width:51px;font-size:1.05rem}
+  .dayStrip{margin-top:3px;gap:8px}
+  #lifePanel{padding:18px max(16px,calc((100% - 580px)/2)) 36px;border:0;overflow:visible}
+  .lifeMetric{padding:10px 0}
+  .lifeMetric>span:first-child{gap:5px}
+  .monthPick{margin-top:9px}
+}
+@media(max-width:570px){
+  .lifeBar{height:auto;min-height:54px;flex-wrap:wrap;padding:5px 10px;gap:2px 6px}
+  .lifeBar .logo strong{display:block;font-size:1rem}
+  .lifeBar .logo{gap:4px}
+  .lifeBar>.primary{margin-left:auto;font-size:.8rem;padding:8px;gap:3px}
+  .lifeBar .ghost{min-width:30px;padding:4px}
+  #topic{order:4;width:100%}
+  .topicBtn{padding:4px 3px}
+  .pathName>svg,.lifeDate label svg{display:none}
+  .pathName span:last-of-type,.topicBtn span{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .lifeDate label{font-size:.84rem}
+  #activities .lifeActivity span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lifeDate button{padding:4px;min-width:30px}
+  .lifeActivity svg{display:none}
+}
+@media(max-width:370px){
+  .lifeBar .logo strong,#pauseLife,.lifeMetric>span:first-child svg{display:none}
+  #hourMarks button{font-size:.73rem}
+}

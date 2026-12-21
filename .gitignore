@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+*.tmp
+.playwright
+Life Sandbox.exe
+.playwright-checkpoint.zip
+Life-Sandbox-*-Windows.zip

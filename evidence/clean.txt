@@ -1,0 +1,94 @@
+
+added 32 packages in 30s
+
+> life-sandbox@1.2.0 check
+> npm run build && npm test && npm run e2e
+
+
+> life-sandbox@1.2.0 build
+> tsc --noEmit && vite build && node scripts/licenses.mjs
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 2349 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               0.51 kB │ gzip:   0.35 kB
+dist/assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2     13.09 kB
+dist/assets/brand-Nks-6POM.ico                               18.51 kB
+dist/assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2       20.77 kB
+dist/assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2   28.92 kB
+dist/assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2      35.58 kB
+dist/assets/nunito-latin-wght-normal-BzFMHfZw.woff2          39.12 kB
+dist/assets/simulation.worker-3kswAMo2.js                   269.25 kB
+dist/assets/index-D8HCeIdQ.css                               30.01 kB │ gzip:   8.17 kB
+dist/assets/index-Dus2FQb4.js                               958.29 kB │ gzip: 270.10 kB
+
+✓ built in 1.65s
+
+> life-sandbox@1.2.0 test
+> node --test tests/*.test.ts
+
+✔ Tốc độ bước, quay lại, tách đúng hai lượt, đọc sách và ngủ (3.0299ms)
+✔ Mốc phim thuộc đúng tuần, tăng dần và có đủ phần đi, làm và cuối tuần (30.0861ms)
+{
+  synthetic: true,
+  n: 6,
+  original: 4.166666666666667,
+  last: 4.333333333333333,
+  median: 3.1666666666666665
+}
+✔ Thời gian hiện trên bảng và chuyển động khớp cả hai lượt đi lại (7.2315ms)
+✔ T11 IK, khóa chân, tua cùng thời điểm và tách trước khi biết (10.8439ms)
+✔ T13 hai nguồn, vùng phủ, chồng lấn, tạm dừng và thiếu (18.3077ms)
+✔ T14 kiểm tra liên kết vòng, đơn vị, số, ID và phiên bản (66.7478ms)
+✔ T15/T18 ICS UTF-8 và ghi điều chỉnh bất biến (12.6531ms)
+✔ G6 chuỗi giả lập 12 tuần, dự báo chỉ dùng quá khứ (6.7957ms)
+✔ T18 tổng tuần thay đổi cả lịch, sổ tiền và kỳ tiếp theo, giữ lịch gốc (140.7344ms)
+{ seed: 17, hits: 8073 }
+{ seed: 73, hits: 7999 }
+{ seed: 2027, hits: 8016 }
+✔ T01 65536 + 4096 dãy độc lập, A/B/C, 19 ca và xung đột (73.1038ms)
+✔ T02/T03 tách khe, đúng hạn, hai mục tiêu (2.8809ms)
+✔ T04 khoảng nửa mở và múi giờ (16.2416ms)
+✔ T05 thay tiền công (28.8958ms)
+✔ T17 mốc cứu cuối, ngay sau mốc và đối chứng quét mọi đầu buổi (251.1747ms)
+✔ T02 khe liền chỉ bị chia khi nhận ca, nghỉ một lần và kiểm chéo số tiền chậm (3.4833ms)
+✔ Bài chuyển giao · 57 giờ, 120 nghìn, mất Chủ nhật tuần 4 (9.3057ms)
+✔ T06 tối thiểu ca, xét tất cả lần chi, cả khoản đến hạn trước khi có thu (32.8373ms)
+✔ T07/T08 giải ngược lương và tiền thuê đến từng đồng (54.8128ms)
+✔ T06–08 sổ quỹ và đảo chiều (18.0145ms)
+✔ T09 15 năm theo sổ, có thu trễ, cùng sốc và đảo nhánh (226.2324ms)
+✔ T09–10 năm tình huống, ghép cặp và biên xác suất (53.7783ms)
+✔ T11/T16/T17 tua, thứ tự, khóa và thông báo muộn (21.4969ms)
+✔ 1000 lịch nhỏ theo seed 511, đối chứng tập con, khóa, đi lại và hai hạn (403.967ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1822.7234
+
+> life-sandbox@1.2.0 e2e
+> node tests/journey.mjs && node tests/living.mjs
+
+PASS Di động · chọn ngày và tuần, toàn cảnh, chỉnh khung giờ
+PASS T11 · cảnh đôi và cùng mốc nhưng hai hoạt động
+PASS T01/T05 · A/B/C → mất buổi → 18 ca → xung đột
+PASS T09/T10 · hai chính sách, truy vết lượt xấu
+PASS T15/T18 · ICS 5 buổi, lưu, tải lại, chỉnh muộn, mở tuần kế
+PASS T13 · nhập trùng và thu hồi nguồn
+PASS T11 · tua, khóa, hoàn tác, làm lại, CSV, JSON
+PASS T09 · tái hiện gói 15 năm, đối chiếu lượt xấu nhất
+PASS T06–08 · biên lương và số ca để tránh âm
+PASS T07/T08/T16 · hòa vốn, tạo hồ sơ riêng, đổi đơn vị
+PASS T12 · đổi nhánh khi tính, hủy, tranh ghi và hủy giao dịch
+PASS G7 · mất và phục hồi WebGL, bàn phím
+PASS T12/T14 · hỏng bản mới nhất, khôi phục mốc trước, ghi và đọc lại
+PASS T12/T18 · tạm ngưng, chạy lại, chốt ngoại tuyến, giờ lẻ và tiền về thiếu
+PASS · sáu thời điểm, WebGL hoạt động
+PASS · lịch thiếu giờ, tua phim, ngắt khi đổi lịch, vườn tiến độ
+PASS · lưu trang phục và mưa, tạo lịch riêng, xem nhanh di động
+Offline clean install + UI + matching build files = 11
