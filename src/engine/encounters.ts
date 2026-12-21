@@ -7,10 +7,10 @@ import type {Mind} from './mind.ts'
 export const moves=['pathA','pathB','normal','work','study','build','relax','help','team','accept',
   'move','exchange','retry','launch','date','meet0','meet1','meet2','meet3','meet4','job',
   'college','leave','startup','travel','loss','win','surprise','hobby','split','mentor','care','graduate','reflect','promise','family','retire','reunion','freelance',
-  'listen0','listen1','listen2','listen3','listen4','repair0','repair1','repair2','repair3','repair4','parent'] as const
+  'listen0','listen1','listen2','listen3','listen4','repair0','repair1','repair2','repair3','repair4','parent','decline'] as const
 export type Move=typeof moves[number]
 export type Situation={
-  inner:Inner,married:boolean,childAt:number,retired:boolean,unemployed:number,news:string[],
+  inner:Inner,childOffset?:number,married:boolean,childAt:number,retired:boolean,unemployed:number,news:string[],
   n:number,ties:Tie[],mind:Mind,role:number,skill:number,home:boolean,cash:number,
   streak:number,project:number,custom:boolean,studied:number,graduate:boolean,completed:number
 }
@@ -26,6 +26,15 @@ export function encounter(p:Bio,s:Situation):Encounter{
   const ask=(title:string,body:string,choices:Move[],who=-1,important=false)=>({title,body,choices,who,important})
   if(!s.n&&s.custom)return ask('Bạn sẽ chọn hướng nào?',p.name+' đang cân nhắc hai con đường. Có thể quay về đây bất cứ lúc nào để thử hướng còn lại.',['pathA','pathB','normal'],-1,true)
   if(!s.n)return ask('Một lời rủ rê từ '+people[1],'“Tụi mình thử làm một trò chơi nhỏ nhé? Tớ lo phần vẽ, cậu lo phần còn lại. Tối thứ Bảy này bắt đầu được không?”',['team','work','relax'],1,true)
+  const latest=s.ties[1].milestones.at(-1)
+  if(p.rules&&latest?.line==='Mời cộng sự mới'&&s.n===latest.month+1)
+    return ask('Một bản vẽ gửi tới bạn',people[1]+' đang làm dự án cùng một người khác. “Cậu muốn xem bản thử không?”',['listen1','team','normal'],1)
+  if(p.rules&&s.n===3&&s.ties[1].milestones.some(item=>item.line==='Cùng làm bản thử')&&s.project)
+    return ask('Giữ lại phần nào?',people[1]+' muốn vẽ thêm một màn chơi. Bạn muốn đưa bản thử ra sớm.',['listen1','launch','team'],1)
+  if(p.rules&&s.n===6&&s.project>=2&&s.ties[1].milestones.some(item=>item.line==='Cùng làm bản thử'))
+    return ask('Đưa bản thử đến người chơi',people[1]+' đề nghị mời một nhóm nhỏ chơi thử. Bạn muốn ra mắt, nghe góp ý hay tự sửa tiếp?',['launch','listen1','build'],1,true)
+  if(p.rules&&s.n===12&&s.ties[1].milestones.some(item=>item.month===1&&item.line==='Cùng làm bản thử'))
+    return ask('Một năm từ bản vẽ đầu tiên',people[1]+' gửi lại bản vẽ cũ của hai bạn. “Giờ nhìn lại, cậu thấy sao?”',['listen1','team','reflect'],1)
   if(s.n===1&&s.project&&!s.custom&&s.ties[1].visits>0)return ask('Bản thử đầu tiên','Hai bạn có bản thử, nhưng phần cuối vẫn chưa ổn. '+people[1]+' chờ xem bạn muốn làm gì tiếp.',['launch','team','relax'],1,true)
   if(s.n===1&&s.streak)return ask('Một chỗ trống trong nhóm',people[2]+' hỏi bạn có muốn nhận công việc chính thức. Lương đều hơn, nhưng thời gian học sẽ ít đi.',['accept','study','meet2'],2,true)
   if(s.n===1&&s.role===4)return ask('Lần đầu xa nhà',people[0]+' hỏi bạn đã quen với nơi mới chưa.',['meet0','study','meet4'],0)
@@ -44,7 +53,7 @@ export function encounter(p:Bio,s:Situation):Encounter{
   const conflict=s.ties.findIndex(v=>v.known&&v.conflict>=35)
   if(conflict>=0&&s.n%9===2)return ask('Có một khoảng cách',people[conflict]+' vẫn nhớ những lần lỡ hẹn. Hai người sẽ nói gì với nhau?',['repair'+conflict as Move,'listen'+conflict as Move,'normal'],conflict,true)
   if(s.inner.loneliness>=55&&s.n%7===1)return ask('Điện thoại im lặng','Bạn lướt qua những tấm ảnh cũ. Đã lâu rồi bạn chưa kể cho ai nghe chuyện của mình.',['meet1','listen0','reflect'])
-  if(s.inner.setbacks&&s.inner.fear>=52&&s.n%4===0)return ask('Sau lần vấp ngã','Bạn vẫn còn nghĩ về điều này. “'+p.worry+'”. Bạn muốn thử lại theo cách nào?',['reflect','team','build'])
+  if(s.inner.setbacks&&s.inner.fear>=52&&s.n%4===0)return ask('Sau lần vấp ngã',p.worry==='Chưa cung cấp'?'Mình đang chần chừ. Bước nhỏ nào có thể giúp mình bắt đầu lại?':'Bạn vẫn còn nghĩ về điều này. “'+p.worry+'”. Bạn muốn thử lại theo cách nào?',['reflect','team','build'])
   if(s.inner.delay>=47&&s.n%3===2)return ask('Lại để tới ngày mai?','Có một việc cứ nằm mãi trong danh sách dự định. Thử bắt đầu từ việc nhỏ nhất nhé.',['reflect','study','relax'])
   if((s.mind.energy<30||s.mind.stress>72)&&s.n%4===1)return ask('Lịch đang quá dày','Tháng trước bạn xuống sức. Nếu giữ nhịp này, bạn sẽ khó hoàn thành số giờ luyện tập dự định.',['relax','meet0','work'])
   if(s.cash<0&&s.n%6===2)return ask('Khoản thiếu vẫn còn','Tiền chi đã vượt số tiền bạn có. Một công việc ổn định hay một đợt làm thêm sẽ hợp với bạn hơn?',['job','work','normal'],-1,true)
@@ -61,7 +70,7 @@ export function encounter(p:Bio,s:Situation):Encounter{
   }
   if(s.inner.passion>=3&&s.n%7===2)return ask('Từ sở thích đến công việc','Một người thích những gì bạn làm và mời bạn nhận dự án về '+p.hobby.toLowerCase()+'.',['freelance','hobby','normal'],-1,true)
   if(s.ties[0].age>=60&&s.n%8===3)return ask('Cần một bàn tay',people[0]+' muốn nhờ bạn thu xếp vài việc trong nhà. Bạn muốn góp 1 triệu hay dành thời gian lắng nghe?',['help','listen0','work'],0)
-  if(s.childAt>=0&&s.ties[3].known&&s.n-s.childAt<216&&s.n%5===2)return ask('Cuối tuần của gia đình','Con muốn dành một ngày cùng bạn. Việc riêng vẫn còn đó.',['meet3','hobby','work'],3)
+  if(s.childAt>=0&&s.ties[3].known&&s.n-s.childAt+(s.childOffset??0)<216&&s.n%5===2)return ask('Cuối tuần của gia đình','Con muốn dành một ngày cùng bạn. Việc riêng vẫn còn đó.',['meet3','hobby','work'],3)
   if(s.n%12===0)return ask('Thêm một tuổi','Nếu được giữ một điều trong năm tới, bạn sẽ dành thời gian cho ai hay việc gì?',['meet0','build','hobby'],-1,true)
   const urgent=s.ties.findIndex((v,i)=>v.known&&s.n-v.last>=5&&available(i,s.n))
   if(urgent>=0&&s.n%3===0)return ask('Tin nhắn từ '+people[urgent],(urgent===0?'“Dạo này con thế nào? Đã ':'“Dạo này bạn thế nào? Đã ')+(s.n-s.ties[urgent].last)+' tháng rồi mình chưa dành thời gian cho nhau.”',['meet'+urgent as Move,'relax','study'],urgent)
@@ -96,7 +105,7 @@ export function label(p:Bio,m:Move):string{
   if(m.startsWith('listen'))return 'Lắng nghe '+p.people[Number(m.at(-1))]
   if(m.startsWith('repair'))return 'Làm lành với '+p.people[Number(m.at(-1))]
   const names:Partial<Record<Move,string>>={
-    parent:'Dành thời gian cho con',reflect:'Viết nhật ký và chia nhỏ mục tiêu',promise:'Kết hôn',family:'Cùng nuôi con',retire:'Nghỉ hưu',
+    decline:'Báo bận và xin hẹn dịp khác',parent:'Dành thời gian cho con',reflect:'Viết nhật ký và chia nhỏ mục tiêu',promise:'Kết hôn',family:'Cùng nuôi con',retire:'Nghỉ hưu',
     reunion:'Gặp lại '+p.people[1],freelance:'Nhận dự án từ sở thích',
     mentor:'Học cùng '+p.people[2],care:'Giúp '+p.people[1]+' hoàn thành dự án',graduate:'Tốt nghiệp và đi làm',
     pathA:p.alternatives[0],pathB:p.alternatives[1],normal:'Giữ nhịp hiện tại',

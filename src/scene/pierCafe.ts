@@ -66,9 +66,14 @@ export function pierCafe(parent:Group,k:Kit){
     line(cup,'#fff6db',vec(0,.264,0),vec(.06*sign,.443,-.017),.015)
     ball(cup,'#ffb327',-.084,.287,0,.061,.061,.02)
   }
-  box(table,'#277592',.02,.926,.33,.49,.053,.29,.017).rotation.y=.15
-  box(table,'#fff7d2',.02,.96,.33,.434,.016,.262,.004).rotation.y=.15
-  line(table,'#c35643',vec(-.148,.99,.35),vec(.158,.99,.272),.015)
+  const sketch=group(root,0,0,.27)
+  box(sketch,'#277592',.02,.926,.33,.49,.053,.29,.017).rotation.y=.15
+  box(sketch,'#fff7d2',.02,.96,.33,.434,.016,.262,.004).rotation.y=.15
+  line(sketch,'#c35643',vec(-.148,.99,.35),vec(.158,.99,.272),.015)
+  for(let i=0;i<4;i++){
+    box(sketch,i%2?'#ef984b':'#348b85',-.13+.08*i,.974,.30,.056,.008,.078,.003)
+  }
+  k.batch(sketch)
   k.batch(deck)
   const sail=group(root,0,-.83,-6.7)
   ball(sail,'#f87348',0,.047,0,.66,.204,.293)
@@ -86,14 +91,17 @@ export function pierCafe(parent:Group,k:Kit){
   function talk(state:Pose,view:Snapshot){
     const {who,coat,bond,guest,guestAge}=view
     const t=state.seconds
+    sketch.visible=view.projectMeeting
+    sketch.rotation.y=.18+.7*Math.sin(t*.96)
+    sketch.position.x=.15*Math.sin(t*.96)
     sail.position.x=1.29+3.95*Math.sin(.091*t)
     sail.position.y=-.83+.043*Math.cos(1.6*t)
     sail.rotation.z=.066*Math.sin(2*t)
     friend.root.position.set(1.01,0,-.09)
-    friend.root.rotation.y=-.69+.096*Math.cos(t*1.43)
+    friend.root.rotation.y=-1.04+.096*Math.cos(t*1.43)
     friend.pose({...state,seconds:t+6.5},guest?.coat??(coat+1+who%3)%4,guest??{
       age:guestAge??25,hair:[1,2,0,1,2][who],skin:who%3,
-      energy:75,stress:18,joy:bond,guest:true
+      energy:75,stress:18,joy:bond,guest:true,conversation:true,drawing:view.projectMeeting,tension:view.tension
     })
   }
   return {root,talk}

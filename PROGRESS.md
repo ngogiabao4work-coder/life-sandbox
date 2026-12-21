@@ -1,3 +1,47 @@
+# Life Sandbox Web 4.1 · Kết quả kiểm tra
+
+Dữ liệu giả lập. Mốc so sánh 4.0 ở commit 2dd2078. Các phép đo mới dùng Chrome 159.0.8154.108 trên Windows, Playwright, WebGL 2 và SwiftShader. Hạt chuẩn 1789, tháng bắt đầu 12/2026. [Tiêu chí gốc](LIFE_SANDBOX_4.1.md)
+
+## Dùng điện thoại
+
+Các số dưới đây là tọa độ mép dưới nút theo pixel CSS, đo trước khi tự cuộn. Ba số trong một ô lần lượt ứng với làm dự án, nhận thêm việc và nghỉ. Cột cuối là mép trên thanh điều hướng hoặc đáy màn hình máy tính.
+
+| Khung | Đáy ba lựa chọn | Giới hạn |
+| --- | --- | --- |
+| [320 × 568](evidence/sandbox41-320.png) | 458, 523, 587 | 506 |
+| [360 × 740](evidence/sandbox41-360.png) | 541, 606, 670 | 678 |
+| 375 × 667 | 519, 584, 649 | 605 |
+| [390 × 844](evidence/sandbox41-390.png) | 599, 671, 742 | 782 |
+| 430 × 932 | 607, 679, 750 | 870 |
+| 844 × 390 | 265, 328, 392 | 344 |
+| [740 × 360](evidence/sandbox41-740.png) | 284, 348, 412 | 314 |
+| 1366 × 768 | 397, 476, 555 | 768 |
+
+Trong lần đo đầu ở 320 px có hai nút rộng 42,44 và 39,34 px. Sau sửa, mọi nút hiện trong bố cục ban đầu đều đạt 44 × 44 px ở tám cỡ. Màn 390 × 844 của bản 4.0 từng có 16 nút dưới ngưỡng. Ở 360 × 740, lựa chọn thứ ba kết thúc ở y = 670 so với 775 trước đây.
+
+## Đối chiếu nghiệm thu
+
+| Ca | Bằng chứng và phần cần kiểm tra thêm |
+| --- | --- |
+| D01–D04 | [Bộ đọc](src/domain/biography.ts), [ca hồi quy](tests/upgrade.test.ts) và [luồng chạm](tests/mobile41.mjs). Thử hai thành phố, trạng thái hôn nhân, phủ định, tuổi con, số 0, 12,5 triệu. “Chưa kết hôn” để ngỏ trạng thái hẹn hò. Từ khóa tiếng Việt chỉ tạo gợi ý. Các chi tiết chưa hiểu cần người chơi xác nhận. |
+| M01–M02 | Hai hợp đồng giả lập đạt 27 triệu ở tháng 4. Tháng 5 là 30 và 32 triệu. Tháng 12 là 51 và 67 triệu. Phí 7 triệu làm hướng hai vượt từ tháng 4. Cần thu ít nhất 12.334.000 ₫ để hòa sau 6 tháng. Có 5 triệu và phải ứng 8 triệu thì thiếu 3 triệu trước lương dù cuối tháng còn 2 triệu. |
+| M03–M05 | [Mô phỏng](src/engine/prospects.ts) ghi chênh lệch trước sắp xếp. Đảo cột, đối chứng 200 cặp, đổi phí từ tháng 3, hoàn cọc đúng một lần qua hai lần sửa, hủy 60 tháng rồi chạy 3 tháng, đổi cách sống xóa báo cáo. Đã kiểm tra giới hạn 110 tuổi ở bộ tính. Còn đo độ trễ hủy và kỳ rút ngắn trên điện thoại. |
+| U01–U04 | Đo ở bảng trên. Chạm mép nút, xoay màn hình với tên dài, đóng mở bản nháp, thử phím Enter, Escape và giảm chuyển động. Còn kiểm tra bàn phím ảo, phóng chữ, VoiceOver, TalkBack và cử chỉ trên máy thật. |
+| T01–T03 | [Luồng truyện](tests/story.mjs), [cây](src/storage/lifetree.ts) và [thử tải](tests/stress41.mjs). Lùi tháng, đổi hướng, ghim, đảo cột, gặp hai phiên bản, tua 120 tháng, đủ 5.000 bước, nạp lại và kiểm tra giới hạn tuổi. Cần đánh giá khả năng tìm mốc bằng tay trên cây rất rộng. |
+| P01–P03 | [Tâm lý](tests/chapters.test.ts) và ca hồi quy kiểm tra ứng phó, tên trùng, liên hệ từ xa, chăm con, báo bận, biến cố và thất hứa. Sau khi sửa, lời mời xem bản vẽ của cộng sự mới xuất hiện 1 lần thay cho 19 lần khi chọn làm thêm 120 tháng. |
+| G01–G03 | Chuyển cảnh, hình ảnh thay đổi theo thời gian, tiếp tục chọn khi mất WebGL rồi phục hồi. Một canvas sau 20 vòng đi phố, trở về và xem nhà. Tại các lần đo 5, 15 và 25 vòng đều có 820 buffer, 13 texture và 16 chương trình WebGL. P95 phần JavaScript mở bảng và đổi cảnh là 21,6 ms trong lượt thử giảm chuyển động. Còn đo tiếp xúc tay, chân theo từng khung, độ trễ tới khung hiển thị, pin, nhiệt và FPS trên máy thật. |
+| S01–S04 | Kiểm tra bản cũ, tệp sai mốc, nhập có xem trước, chặn ghi, hai thẻ xung đột, lưu việc theo nhánh, nạp lại và mất mạng giữa phiên. Khi ngoại tuyến ứng dụng báo cần kết nối để mở công cụ khác. Mở mới cần mạng. Còn thử chuyển giữa hai thiết bị thật. |
+
+[Thử tải](tests/stress41.mjs) chạy 30 quỹ đạo × 120 tháng. Với Minh, số tiêu đề riêng theo thứ tự cân bằng, làm thêm, học, làm dự án, giữ nhịp là 36, 31, 32, 33, 32. Tần suất lớn nhất tương ứng 12, 16, 11, 10, 12. Chuỗi trùng liên tiếp dài nhất theo lựa chọn có sẵn, người mời, hành động, nơi, lời kể, thành tựu và biến động tiền là 2 tháng, hạt 492, tuổi 65, vai trò nghỉ, chiến lược làm thêm.
+
+## Chạy lại
+
+Dùng Node 26 và Chrome. Chạy `npm ci`, `npm run build` rồi `powershell -ExecutionPolicy Bypass -File .\scripts\clean.ps1`. Chạy máy chủ theo mục 12 trong tài liệu thiết kế, sau đó `node tests/pages.mjs http://127.0.0.1:4389/life-sandbox/`, `node tests/mobile41.mjs` và `node tests/stress41.mjs`. Hai lệnh cuối cũng nhận URL bản công khai.
+
+Mục tiêu 9/10 chờ thử với 10 người mới, phản hồi sau 30 phút và ngày thứ 7. Chưa xác nhận tác động ngoài đời, ngân sách hiệu năng trên Android và iPhone, hay điểm giao diện 36/40. Điểm tâm lý là quy tắc trò chơi. Kịch bản và động tác vẫn dùng một tập hữu hạn, gồm các cử chỉ chung cho nhiều công việc.
+
+---
+
 # Life Sandbox 4.0 · Gặp lại chính mình
 
 [Bản chạy Windows](<Life Sandbox 4.0/Life Sandbox.exe>) · [Hướng dẫn](README.md) · [Nhật ký kiểm thử sạch](evidence/check-4.txt)
@@ -181,4 +225,3 @@ Mở đầu phiên 1.824 ms, một mẫu. Trước tối ưu, p95 đổi ca là 
 - “Đã chứng minh tối ưu” áp dụng cho thu tối đa trong miền này, rồi thời điểm hoàn thành sớm. Các lịch khác chọn theo dự phòng và điểm trọng số chuẩn hóa theo cực đại đạt được. Bộ giải giới hạn mặc định 250.000 trạng thái cộng dồn và 20.000 trạng thái mỗi bước. Nếu phải thu hẹp, chỉ báo lịch tìm được hoặc chưa kết luận. Nút tính tiếp khởi chạy lại với ngân sách bước gấp đôi.
 - Ghi v1 trên trình duyệt, một mốc dự phòng và 30 bước hoàn tác trong bộ nhớ. Dữ liệu xuất rõ nội dung. CSV đơn giản, tệp nhập tối đa 5 MB. Trước khi đổi bản hãy sao lưu JSON. Để quay lui, đóng máy chủ, mở lại EXE của bản đã lưu, xem trước JSON tương thích rồi xác nhận. Kiểm phục hồi bằng dữ liệu giả và lỗi giao dịch chủ động.
 - Bản kiểm chứng tiếp tục từ **G8 · R1**, dùng hướng dẫn đồng ý trong RESEARCH trước khi có bất kỳ người tham gia nào. G6 cần dữ liệu Cam mẫu được phép và R4. G7 cần đo thêm phần cứng độc lập. G9 có gói Windows chạy cục bộ. Muốn đối chiếu nguyên văn cần khôi phục đúng bản đặc tả Life Sandbox ban đầu.
-

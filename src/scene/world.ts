@@ -33,7 +33,8 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
   const key=new T.DirectionalLight(0xfff2d9,2.16)
   key.position.set(3,8,4)
   key.castShadow=true
-  key.shadow.mapSize.set(1536,1536)
+  const shadowSize=host.clientWidth<600?768:1536
+  key.shadow.mapSize.set(shadowSize,shadowSize)
   key.shadow.radius=3
   Object.assign(key.shadow.camera,{left:-9,right:9,bottom:-7,top:7,near:.3,far:24})
   key.shadow.normalBias=.024
@@ -52,8 +53,8 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
   function resize(){
     width=host.clientWidth;height=host.clientHeight
     footer=transport?.offsetHeight?height-transport.offsetTop:film?.offsetHeight?height-film.offsetTop:0
-    top=comparison||cafe?0:width<650?Math.min(66,height*.13):0
-    renderer.setPixelRatio(settings.eco?.83:Math.min(1.55,devicePixelRatio))
+    top=cafe&&width<400&&height<200?23:comparison||cafe?0:width<650?Math.min(66,height*.13):0
+    renderer.setPixelRatio(settings.eco?.83:Math.min(width<600?1.35:1.55,devicePixelRatio))
     renderer.setSize(width,height)
     dirty=true
   }
@@ -103,7 +104,7 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
     }
     minute=state.minute
     const time=settings.reduced?0:elapsed
-    paint(state.town?outing(state,time):state.pose(time),width,false,state.progress,state)
+    paint(state.town?outing(state,time):state.pose(time),width,state.rain,state.progress,state)
   }
   function paint(pose:ReturnType<typeof movement>,w:number,cloudy:boolean,fraction:number,state?:Snapshot){
     const meeting=state?.place==='friends'&&!state.town
@@ -191,7 +192,7 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
     if(action)open?.(action)
   }
   canvas.onwheel=e=>{zoom=Math.min(1.65,Math.max(.79,zoom-e.deltaY*.0007));dirty=true}
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;failure('Mất WebGL · Mở bảng lịch trong khi phục hồi')})
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;failure(cafe?'Đang khôi phục hình ảnh. Bạn vẫn có thể chọn hành động.':'Mất WebGL · Mở bảng lịch trong khi phục hồi')})
   canvas.addEventListener('webglcontextrestored',()=>{lost=false;dirty=true;failure('')})
   function economy(value:boolean){
     settings.eco=value

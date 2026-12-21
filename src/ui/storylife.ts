@@ -1,3 +1,6 @@
+import {termsFields,readTerms} from './assumptions.ts'
+import {equivalent} from '../domain/conditions.ts'
+import {ambience} from '../scene/ambience.ts'
 import type {world} from '../scene/world.ts'
 import {prediction,outcome,twins,weekly} from './futureViews.ts'
 import type {Projection} from '../engine/prospects.ts'
@@ -8,7 +11,7 @@ import {encounter,label,type Move} from '../engine/encounters.ts'
 import {automatic} from '../engine/lifetime.ts'
 import {feeling} from '../engine/mind.ts'
 import {$,btn,checked,esc,num,val,money} from './components.ts'
-import {editor,introduction,readBio} from './biographyForm.ts'
+import {editor,introduction,readBio,updateEditor} from './biographyForm.ts'
 import {branches,comparison,memory} from './branches.ts'
 import {shell,identity,dashboard,controls,now,emotions,people,alternatives,fast,menu} from './storyViews.ts'
 
@@ -17,6 +20,26 @@ export function storylife(){
   host.className='storylife'
   host.innerHTML=shell
   const modal=$<HTMLDialogElement>('#s-modal')
+  const viewport=window.visualViewport
+  function resizeSheet(){
+    if(!viewport)return
+    modal.style.setProperty('--view41',viewport.height+'px')
+    modal.style.setProperty('--lift41',Math.max(0,innerHeight-viewport.height-viewport.offsetTop)+'px')
+    if(modal.open&&document.activeElement?.matches('input,textarea,select')){
+      document.activeElement.scrollIntoView({block:'nearest'})
+    }
+  }
+  viewport?.addEventListener('resize',resizeSheet)
+  const drafts=new Map<string,HTMLFormElement>()
+  function restoreForm(id:string,key:string){
+    const element=$<HTMLFormElement>('#'+id)
+    const saved=drafts.get(key)
+    if(saved)element.replaceWith(saved)
+    const form=saved??element
+    form.oninput=()=>drafts.set(key,form)
+    form.onchange=()=>drafts.set(key,form)
+    return form
+  }
   const book=library(),records=book.records
   const current=()=>tree(records.lives[records.current])
   let t=current(),p=t.l.bio,draft=starter(),intro=''
@@ -28,6 +51,9 @@ export function storylife(){
   let pair:[number,number]|undefined
   const day:Visit[]=['morning','town','moment','home','sleep']
   const captions={moment:'',morning:'Buổi sáng',town:'Dạo phố',home:'Góc nhà',sleep:'Đêm muộn',twins:'Hai phiên bản'}
+  const sound=ambience()
+  let leftBranch=-1,treeZoom=1
+  let backup:ReturnType<typeof decode>|undefined
   let selected=t.l.at,pinned:number|null=null
   function draw(clock:number){
     frame=requestAnimationFrame(draw)
@@ -45,6 +71,7 @@ export function storylife(){
   }
   function changeVisit(next:Visit){
     elapsed=0
+    $('#scene').getAnimations().forEach(a=>a.cancel())
     visit=next
     inside=visit==='home'
     camera()
@@ -75,15 +102,21 @@ export function storylife(){
     changeVisit('moment')
     $('#s-controls').innerHTML=controls(t)
     $('#s-side').innerHTML=dashboard(t)
+    $('#month41').textContent=dateAt(p,now(t).n)+' · '+now(t).story
     $('#s-side').scrollTop=0
     host.scrollTop=0
-    book.persist()
-    $('#s-warning').textContent=book.warning()
+    const warning=()=>{
+      const area=$('#s-warning')
+      area.innerHTML=book.warning()?esc(book.warning())+btn('download','Tải bản sao','Download'):''
+    }
+    warning()
+    book.persistLocked(warning)
   }
   function switchLife(index:number){
     records.current=index
     t=current()
     p=t.l.bio
+    leftBranch=-1
     pinned=null
     pair=undefined
     refresh()
@@ -94,17 +127,38 @@ export function storylife(){
     modal.classList.toggle('large',wide)
     modal.innerHTML='<div class="s-row s-top"><h2 id="s-title">'+esc(title)+'</h2>'+btn('close','','X','ghost','Đóng')+'</div><div class="s-body">'+content+'<p class="s-note" id="problem" role="alert"></p></div>'
     if(!modal.open)modal.showModal()
+    resizeSheet()
     $('.s-body').scrollTop=0
     modal.querySelector('button')?.focus({preventScroll:true})
   }
   function problem(error:unknown){
     const msg=error instanceof Error?error.message:'Không thể tiếp tục'
-    if(modal.open)$('#problem').textContent=msg
+    if(modal.open){
+      $('#problem').textContent=msg
+      $('#problem').scrollIntoView({block:'nearest'})
+    }
     else dialog('Thông báo','<p>'+esc(msg)+'</p>')
   }
   function showTree(id:number){
     selected=id
     dialog('Cây cuộc đời',branches(t,id,pinned),true)
+    const year=$<HTMLSelectElement>('#year41')
+    year.onchange=()=>{if(year.value)showTree(+year.value)}
+    const graph=$('.s-tree')
+    const zoom=(value:number)=>{
+      treeZoom=Math.min(1.6,Math.max(.7,value))
+      $<HTMLElement>('.s-tree ul').style.zoom=String(treeZoom)
+    }
+    zoom(treeZoom)
+    let span=0
+    graph.ontouchstart=e=>{if(e.touches.length===2)span=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
+    graph.ontouchmove=e=>{
+      if(e.touches.length!==2||!span)return
+      e.preventDefault()
+      const distance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)
+      zoom(treeZoom*distance/span)
+      span=distance
+    }
     modal.querySelector('.picked')?.scrollIntoView({block:'nearest'})
     const photo=()=>{
       const img=$<HTMLImageElement>('#v-photo')
@@ -128,12 +182,21 @@ export function storylife(){
     worker=undefined
   }
   modal.oncancel=cancelTrials
+  function duplicate(){
+    const same=modal.querySelector<HTMLElement>('#same41')
+    if(!same)return false
+    const horizon=Math.min([3,12,60][num('horizon')],(110-p.age)*12-now(t).n)
+    same.hidden=!equivalent(p,horizon)||num('left')>1||num('right')>1
+    return !same.hidden
+  }
   function runTrials(){
     cancelTrials()
     const s=now(t)
     const options=encounter(p,s).choices
     const actions=[options[num('left')],options[num('right')]]
     if(actions[0]===actions[1])throw Error('Chọn hai hướng khác nhau để so sánh.')
+    const fixed=checked('fixed')
+    if(duplicate()&&!checked('control'))throw Error('Hai hướng cùng giả định. Hãy sửa hoặc xác nhận chạy đối chứng.')
     const horizon=Math.min([3,12,60][num('horizon')],(110-p.age)*12-s.n)
     if(!horizon)throw Error('Chọn một mốc trước 110 tuổi.')
     $('#problem').textContent=''
@@ -142,7 +205,7 @@ export function storylife(){
     worker=job
     job.onmessage=(e:MessageEvent<Projection>)=>{
       if(job!==worker)return
-      $('#forecast').innerHTML=outcome(e.data,horizon)
+      $('#forecast').innerHTML=outcome(e.data,horizon,t,actions,fixed)
       cancelTrials()
     }
     job.onerror=()=>{
@@ -150,16 +213,24 @@ export function storylife(){
       $('#forecast').textContent='Không chạy được mô phỏng. Hãy thử lại.'
       cancelTrials()
     }
-    job.postMessage({profile:p,origin:s,actions,horizon})
+    job.postMessage({profile:p,origin:s,actions,horizon,fixed})
   }
   function goal(){
     dialog('Tuần này của bạn',weekly(t))
+    const key='week:'+records.current+':'+t.l.at
+    restoreForm('weekGoal',key)
+    const done=$<HTMLInputElement>('[name=done]')
+    const result=$<HTMLSelectElement>('[name=result]')
+    result.onchange=()=>{done.checked=result.value==='2'}
+    done.onchange=()=>{result.value=done.checked?'2':'0'}
     $<HTMLFormElement>('#weekGoal').onsubmit=e=>{
       e.preventDefault()
       if(!t.l.goals.some(g=>g.at===t.l.at)&&t.l.goals.length>=5000)return problem(Error('Đã đủ 5.000 ghi chú.'))
       const task=val('task').trim()
       if(!task)return problem(Error('Hãy ghi một việc bạn muốn làm.'))
-      const item={at:t.l.at,task,done:checked('done'),note:val('note').trim()}
+      const item={at:t.l.at,task,done:checked('done'),note:val('note').trim(),due:val('due'),question:val('question'),
+        expected:val('expected'),result:num('result'),created:t.l.goals.find(g=>g.at===t.l.at)?.created??Date.now()}
+      drafts.delete(key)
       t.l.goals=t.l.goals.filter(g=>g.at!==item.at).concat(item)
       refresh()
     }
@@ -185,49 +256,125 @@ export function storylife(){
       (s.n-start.n<count?'<p>Dừng trước “'+esc(encounter(p,s).title)+'”.</p>':'')+
       '<div class="s-actions">'+btn('resume:'+first,'Quay lại','Undo2')+btn('tree','Xem cây','GitBranch')+btn('close','Sống tiếp','Play','primary')+'</div>')
   }
+  modal.addEventListener('invalid',e=>{
+    const input=e.target as HTMLElement
+    let parent=input.closest('details')
+    while(parent){parent.open=true;parent=parent.parentElement?.closest('details')??null}
+  },true)
   function form(){
     dialog('Tạo nhân vật',editor(draft))
-    $<HTMLFormElement>('#createBio').onsubmit=e=>{
+    const form=restoreForm('createBio','bio')
+    form.oninput=e=>{
+      drafts.set('bio',form)
+      const label=(e.target as HTMLElement).closest('label')?.querySelector('small[data-origin]')
+      if(label)label.textContent='Bạn đã sửa'
+      updateEditor(draft)
+    }
+
+    form.onsubmit=e=>{
       e.preventDefault()
       try{
         book.add(fresh(readBio(draft),true))
+        drafts.delete('bio')
+        intro=''
         switchLife(records.current)
-      }catch(error){$('#formNote').textContent=(error as Error).message}
+      }catch(error){
+        $('#formNote').textContent=(error as Error).message
+        $('#formNote').scrollIntoView({block:'center'})
+      }
     }
   }
-  function download(){
+  function download(data=JSON.stringify(records)){
     const link=document.createElement('a')
-    link.href=URL.createObjectURL(new Blob([JSON.stringify(records)],{type:'application/json'}))
+    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
     link.download='Life-Sandbox.json'
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),2000)
   }
   function openMenu(){
     dialog('Cuộc đời của bạn',menu(records.lives,records.current))
+    if(book.original){
+      $('#loadLife').insertAdjacentHTML('afterend','<p>Bản cũ dùng luật 3.0 hoặc 4.0. Luật 4.1 bổ sung ký ức, điều kiện từng nhánh và cách tính thiếu trước lương.</p>'+btn('original','Tải dữ liệu gốc','Download'))
+    }
     const file=$<HTMLInputElement>('#loadLife')
     file.onchange=async()=>{
       const f=file.files?.[0]
       if(!f)return
       try{
-        if(f.size>8000000)throw Error()
+        if(f.size>8000000)throw Error('Tệp vượt 8 MB.')
         const stash=decode(await f.text())
-        book.add(stash.lives[stash.current])
-        switchLife(records.current)
-      }catch{problem(Error('Kiểm tra tệp sao lưu Life Sandbox 3.0 hoặc 4.0 (tối đa 8 MB) và giới hạn 50 cuộc đời.'))}
+        backup=stash
+        const chosen=stash.lives[stash.current]
+        dialog('Nhập bản sao','<p>'+stash.lives.length+' cuộc đời trong tệp. Thêm '+esc(chosen.bio.name)+' với '+chosen.steps.length+' quyết định và '+chosen.goals.length+' ghi chú vào thư viện.</p><small>Luật gốc '+(chosen.bio.rules??'3.0 / 4.0')+' · Tính lại theo luật 4.1, kết quả có thể đổi.</small>'+btn('confirmImport','Thêm vào thư viện','Plus','primary'))
+      }catch(error){
+        const reason=error instanceof SyntaxError?'Tệp JSON bị thiếu hoặc sai định dạng.':f.size>8000000?'Tệp vượt 8 MB.':'Kiểm tra hồ sơ, mốc cha, bước trùng và việc tuần trong tệp.'
+        problem(Error(reason+' Chọn lại bản sao Life Sandbox 3.0–4.1.'))
+      }
     }
   }
-  function handle(go:string){
+  function handle(go:string):void{
     const [key,arg]=go.split(':')
     switch(key){
+      case 'confirmImport':
+        if(!backup)return
+        book.add(backup.lives[backup.current])
+        backup=undefined
+        return switchLife(records.current)
+      case 'life':if(visit==='twins')return refresh()
+        host.scrollTop=0
+        $('#s-side').scrollTop=0
+        return
+      case 'demo':book.add(fresh());return switchLife(records.current)
+      case 'sample':{
+        const examples=['Mình 20 tuổi, có 15 triệu tiết kiệm. Mình phân vân giữa tiếp tục học và làm game.',
+          'Mình 28 tuổi, đã kết hôn. Mình phân vân giữa ở lại Hà Nội và chuyển vào Đà Nẵng.',
+          'Mình đang đi làm. Mình phân vân giữa chăm bố mẹ và nhận thêm việc.']
+        intro=examples[+arg]
+        $<HTMLTextAreaElement>('[name=intro]').value=intro
+        return
+      }
+      case 'angles':return dialog('Góc nhìn','<div class="s-grid">'+
+        btn('town',visit==='town'?'Về cảnh chính':'Dạo phố','Route')+btn('camera',inside?'Về cảnh chính':'Xem nhà','House')+
+        btn('tour',tour?'Dừng xem':'Xem một ngày','Clapperboard')+btn('pause',paused?'Chuyển động':'Dừng chuyển động',paused?'Play':'Pause')+
+        btn('eco',scene?.settings.eco?'Đồ họa chi tiết':'Đồ họa nhẹ','Sun')+btn('audio',sound.on()?'Tắt tiếng biển':'Bật tiếng biển','Waves')+'</div>')
+      case 'eco':scene?.economy(!scene.settings.eco);return modal.close()
+      case 'audio':sound.toggle();return modal.close()
+      case 'review':t.l.at=+arg;refresh();return goal()
+      case 'revise':
+        dialog('Thử giả định mới','<p>Tạo một tháng theo nhịp hiện tại. Điền lại các điều kiện riêng từ tháng này. Mốc trước vẫn được giữ.</p>'+termsFields('edit',{},true)+btn('apply','Thử một tháng','GitBranch','primary'))
+        return
+      case 'apply':t.choose('normal',readTerms('edit',true));return refresh()
+      case 'grow':
+      case 'shrink':
+        treeZoom+=key==='grow'?.15:-.15
+        return showTree(selected)
+      case 'compareNow':{
+        const parent=t.l.steps[t.l.at-1].parent
+        const others=t.children[parent].filter(id=>id!==t.l.at)
+        pair=[t.l.at,others.includes(leftBranch)?leftBranch:others.at(-1)!]
+        return handle('versus')
+      }
+      case 'changePair':
+        if(pair){pinned=pair[0];showTree(pair[1])}
+        return
+      case 'align':
+        if(pair){
+          const n=Math.min(...pair.map(i=>t.nodes[i].n))
+          pair=[t.ancestry(pair[0])[n],t.ancestry(pair[1])[n]]
+          return handle('versus')
+        }
+        return
+      case 'swap':pair?.reverse();return handle('versus')
       case 'close':cancelTrials();return modal.close()
       case 'weekly':return goal()
       case 'predict':
         dialog('Thử 200 tương lai',prediction(t))
-        modal.onchange=e=>{
-          if((e.target as HTMLElement).tagName==='SELECT'&&modal.querySelector('#forecast')){
-            cancelTrials()
-            $('#forecast').textContent=''
-          }
+        duplicate()
+        modal.onchange=()=>{
+          cancelTrials()
+          duplicate()
+          $('#problem').textContent=''
+          $('#forecast').textContent=''
         }
         return
       case 'runTrials':return runTrials()
@@ -239,12 +386,14 @@ export function storylife(){
         tour=false
         changeVisit('twins')
         $('#s-controls').innerHTML=''
+        host.scrollTop=0
         $('#s-side').innerHTML=twins(t,...pair)
         $('#s-side').scrollTop=0
         return
       case 'versus':if(pair)dialog('Hai hướng đi',comparison(t,...pair));return
       case 'return':return refresh()
       case 'menu':return openMenu()
+      case 'original':if(book.original)download(book.original);return
       case 'download':return download()
       case 'import':return $('#loadLife').click()
       case 'open':return switchLife(+arg)
@@ -260,10 +409,9 @@ export function storylife(){
         const s=now(t)
         const event=encounter(p,s)
         const next=automatic(p,s,'balance')
-        return dialog('Sống tiếp một tháng','<p>'+esc(event.title)+'</p><div class="s-options">'+event.choices.map(m=>btn('act:'+m,esc(label(p,m)))).join('')+
-          '</div><h3>Để nhân vật tự chọn</h3>'+btn('act:'+next,esc(label(p,next)),'Play','primary')+'<p><small>Tự cân bằng theo trạng thái hiện tại. Bạn có thể lùi lại bất cứ lúc nào.</small></p>')
+        return dialog('Để nhân vật tự chọn','<p>'+esc(event.title)+'</p><p>Tự cân bằng theo trạng thái hiện tại. Đi tiếp một tháng với lựa chọn sau.</p>'+btn('act:'+next,esc(label(p,next)),'Play','primary'))
       }
-      case 'prev':t.l.at=t.l.steps[t.l.at-1].parent;return refresh()
+      case 'prev':leftBranch=t.l.at;t.l.at=t.l.steps[t.l.at-1].parent;return refresh()
       case 'tree':return showTree(t.l.at)
       case 'node':return showTree(+arg)
       case 'pin':
@@ -279,9 +427,17 @@ export function storylife(){
       case 'more':return dialog('Bạn muốn làm gì?',alternatives(t))
       case 'skip':return dialog('Tua nhanh',fast)
       case 'fast':return fastForward(+arg)
-      case 'new':intro='';draft=starter();return dialog('Tạo cuộc đời',introduction())
-      case 'backIntro':return dialog('Tạo cuộc đời',introduction(intro))
-      case 'clone':draft=structuredClone(p);intro='';return form()
+      case 'new':return drafts.has('bio')?form():handle('backIntro')
+      case 'backIntro':
+        drafts.delete('bio')
+        dialog('Tạo cuộc đời',introduction(intro))
+        $<HTMLTextAreaElement>('[name=intro]').oninput=()=>{intro=val('intro')}
+        return
+      case 'clone':
+        drafts.delete('bio')
+        draft=structuredClone(p)
+        intro=p.source??''
+        return form()
       case 'manual':
       case 'parse':
         intro=val('intro')
@@ -289,9 +445,23 @@ export function storylife(){
         return form()
     }
   }
+  let lastChoice=-Infinity,lastX=0,lastY=0
   host.onclick=e=>{
+    if((e.target as Element).closest('a[href^="?"]')&&!navigator.onLine){
+      e.preventDefault()
+      return problem(Error('Đang ngoại tuyến. Kết nối lại rồi chạm lại vào công cụ. Bạn vẫn có thể chơi tiếp ở đây.'))
+    }
     const go=(e.target as Element).closest<HTMLElement>('[data-go]')?.dataset.go
-    if(go)try{handle(go)}catch(error){problem(error)}
+    if(go)try{
+      if(modal.open&&['town','camera','tour','pause'].includes(go))modal.close()
+      if(go.startsWith('act:')){
+        if(e.detail>0&&e.timeStamp-lastChoice<300&&Math.hypot(e.clientX-lastX,e.clientY-lastY)<28)return
+        lastX=e.clientX
+        lastY=e.clientY
+        lastChoice=e.timeStamp
+      }
+      handle(go)
+    }catch(error){problem(error)}
   }
   refresh()
   return {dispatch:null,start:(value?:ReturnType<typeof world>)=>{
@@ -301,5 +471,5 @@ export function storylife(){
       camera()
       frame=requestAnimationFrame(draw)
     }
-  },dispose:()=>{cancelTrials();cancelAnimationFrame(frame);scene?.dispose()}}
+  },dispose:()=>{viewport?.removeEventListener('resize',resizeSheet);cancelTrials();cancelAnimationFrame(frame);sound.dispose();scene?.dispose()}}
 }

@@ -1,24 +1,28 @@
-# Life Sandbox · 4.0.0
+# Life Sandbox · Web 4.1.0
 
 Thử một quyết định, tua lại và chọn hướng khác. Cây cuộc đời cho bạn xem những thay đổi về tâm trạng, các mối quan hệ, công việc và tài chính qua từng tháng trong thế giới 3D. Dữ liệu lưu trên trình duyệt của bạn.
 
-**[Chơi ngay trên điện thoại và máy tính](https://ngogiabao4work-coder.github.io/life-sandbox/)** · [Tải bản Windows](https://github.com/ngogiabao4work-coder/life-sandbox/releases/download/v4.0.0/Life-Sandbox-4.0.0-Windows.zip) · [Chạy từ mã nguồn](#mã-nguồn-và-chạy-lại-kiểm-định)
+**[Chơi ngay trên điện thoại và máy tính](https://ngogiabao4work-coder.github.io/life-sandbox/)** · [Tải bản Windows 4.0](https://github.com/ngogiabao4work-coder/life-sandbox/releases/download/v4.0.0/Life-Sandbox-4.0.0-Windows.zip) · [Chạy từ mã nguồn](#mã-nguồn-và-chạy-lại-kiểm-định)
 
 **Chơi trên web** — Mở liên kết và chọn một hành động để bắt đầu. Tiến độ lưu riêng trong từng trình duyệt trên từng thiết bị. Để chuyển cuộc đời từ máy tính sang điện thoại hoặc từ bản Windows sang web, chọn **… → Tải bản sao** ở nơi đang chơi, chuyển tệp sang thiết bị đích rồi chọn **… → Nhập lại** trong bản web.
 
-![Một lời rủ rê từ Linh trong Life Sandbox 4.0](evidence/story.png)
+**Thử một quyết định của bạn** — Chọn **Tạo cuộc đời → Chuyển nơi ở → Xem gợi ý**. Mở từng hướng trong **Điều gì sẽ khác?** và nhập thu, chi, phí theo triệu đồng. Nếu hai hướng dùng chung cách tính, ứng dụng sẽ hỏi trước khi chạy đối chứng. Một tên thành phố tự nó chưa cho biết chi phí sống.
+
+![Chơi trên điện thoại xoay ngang](evidence/sandbox41-740.png)
+
+[Xem giao diện dọc](evidence/sandbox41-360.png) · [Kết quả kiểm thử và giới hạn 4.1](PROGRESS.md) · [Tiêu chí thiết kế](LIFE_SANDBOX_4.1.md)
 
 **Windows 11** — Nhấp đúp **Life Sandbox.cmd** hoặc vào thư mục **Life Sandbox 4.0** và mở **Life Sandbox.exe**. Nếu dùng gói ZIP, giải nén trước. Giữ cửa sổ nhỏ đang chạy trong lúc sử dụng. Trình duyệt mở [ứng dụng trên máy](http://127.0.0.1:4184/). Nếu trình duyệt mặc định chưa mở, truy cập địa chỉ đó trong Chrome. Đóng thẻ, rồi nhấn Ctrl+C trong cửa sổ Life Sandbox để dừng. Bản EXE đóng gói cả ứng dụng, phông chữ, hình học và bộ tính. Dùng .NET Framework 4.x sẵn có của Windows. Đã thử Chrome 159 và WebGL 2.
 
 ## Chơi thử cuộc đời của bạn
 
-Chọn **Làm dự án cùng Linh**. Sau khi đọc câu trả lời, bấm **Lùi 1 tháng** rồi **Nhận thêm việc**. Mở **Cây cuộc đời**, chọn **Ghim để so**, chọn nhánh còn lại và bấm **So hai mốc**. Chọn **Gặp hai phiên bản của mình** để xem hai nhân vật nói về điều đã trải qua.
+Chọn **Làm dự án cùng Linh**. Sau khi đọc câu trả lời, bấm **Thử hướng khác** rồi **Nhận thêm việc**. Bấm **So hai cuộc đời**. Khi muốn chọn mốc khác, mở **Cây đời** và dùng **Ghim để so**. Chọn **Gặp hai phiên bản của mình** để xem hai nhân vật nói về điều đã trải qua.
 
-- **Sống tiếp** mở lựa chọn cho tháng tới và một phương án tự động. Bấm thẳng một lựa chọn trên màn hình chính cũng tiến một tháng.
-- **Xem một ngày** (hình bảng phim) chạy năm cảnh minh họa, mỗi cảnh bảy giây. **Dạo phố** mở khu phố ven biển. Có thể xoay và thu phóng. Cảnh đại diện cho cuộc sống của nhân vật trong tháng, thời gian giữa các địa điểm được chuyển cảnh.
+- **Tự chọn** cho xem hành động nhân vật đề xuất cho tháng tới. Bấm thẳng một lựa chọn trên màn hình chính cũng tiến một tháng.
+- **Xem một ngày** (trên điện thoại, chạm biểu tượng máy ảnh trước) chạy năm cảnh minh họa, mỗi cảnh bảy giây. **Dạo phố** mở khu phố ven biển. Có thể xoay và thu phóng. Cảnh đại diện cho cuộc sống của nhân vật trong tháng, thời gian giữa các địa điểm được chuyển cảnh.
 - **Thử 200 lần** lấy hai quyết định đầu tháng và thử 200 cặp hoàn cảnh, sau đó cả hai dùng quy tắc tự cân bằng. Có thể thử 3, 12 hoặc 60 tháng, giới hạn bởi tuổi 110. Tần suất và điểm là kết quả giả lập. Các hệ số và cách chọn phản ứng được ghi trong phần Bản thân và mã nguồn.
 - **Việc thật tuần này** trong Bản thân lưu một việc và ghi chú kết quả vào mốc trên cây. Các ghi chú được lưu cục bộ và đi cùng tệp sao lưu.
-- **Chuyển từ 3.0** bằng cách mở bản 3.0 tại cổng 4183, chọn cây cần chuyển rồi vào **… → Tải bản sao**. Qua bản 4.0, chọn **… → Nhập lại**. Ứng dụng đọc lại lịch sử quyết định bằng quy tắc mới, vì thế các kết quả có thể khác bản cũ.
+- **Chuyển từ 3.0** bằng cách mở bản 3.0 tại cổng 4183, chọn cây cần chuyển rồi vào **… → Tải bản sao**. Trên web 4.1, chọn **… → Nhập lại**. Ứng dụng đọc lại lịch sử quyết định bằng quy tắc mới, vì thế các kết quả có thể khác bản cũ.
 
 - **Tạo cuộc đời** nhận vài từ khóa tiếng Việt, ví dụ “Mình 20 tuổi, có 15 triệu tiết kiệm. Mình phân vân giữa học tiếp và làm game.” Xem lại hai hướng, cách mô phỏng, tuổi và mục tiêu. Mở các dòng tùy chọn để sửa tâm lý ban đầu, độ gắn bó với người thân, sở thích, nhân vật và thu chi. Giá trị điền sẵn là ví dụ.
 - Mỗi quyết định kéo dài một tháng. **Mọi người** mở lịch, ước mơ và ký ức của từng người. **Bản thân** giải thích mức thay đổi và ảnh hưởng đến luyện tập. **Việc khác** có đổi nghề, đổi nhà và biến cố.
@@ -110,7 +114,7 @@ npm start
 ```
 
 - `npm run dev` chạy Vite để phát triển. `npm run build` kiểm TypeScript và tạo dist. `Life Sandbox.cmd` dùng EXE nếu có, sau đó mới dùng máy chủ Node từ dist. Sau khi sửa mã, chạy lại build và `.\scripts\windows.ps1` để cập nhật EXE khi đã tắt các bản đang chạy.
-- `npm test` kiểm toán học và dữ liệu. `npm run e2e` chạy trình duyệt trong hồ sơ riêng. Để thử EXE, đặt `$env:LIFE_EXE = (Resolve-Path 'Life Sandbox 4.0\Life Sandbox.exe').Path` ở cùng cửa sổ PowerShell trước khi gọi e2e. `node tests/inspect.mjs` kiểm bố cục ở 8 kích thước. `npm run bench` đo hiệu năng. `.\scripts\clean.ps1` cài sạch ngoại tuyến từ cache và so từng tệp dist với bản dựng tại chỗ.
+- `npm test` kiểm toán học và dữ liệu. `npm run e2e` chạy trình duyệt trong hồ sơ riêng. Bộ kiểm tra giao diện 4.1 dành cho bản web. `node tests/inspect.mjs` kiểm bố cục ở 8 kích thước. `npm run bench` đo hiệu năng. `.\scripts\clean.ps1` cài sạch ngoại tuyến từ cache và so từng tệp dist với bản dựng tại chỗ.
 - `node scripts/replay.mjs "life-run.json"` kiểm gói xuất ở Thử nhiều tình huống bằng đúng mã mô hình. `node scripts/score.mjs research.csv` tổng hợp phiếu khảo sát khi đã có dữ liệu.
 - GitHub Pages phục vụ nội dung của `dist` và tệp `.nojekyll` từ thư mục gốc nhánh `gh-pages`. Chạy `node tests/pages.mjs` để thử bản công khai bằng Chrome với chuột và cảm ứng mô phỏng. Có thể truyền URL kết thúc bằng dấu `/` làm tham số để thử bản dựng khác.
 - `.\scripts\package.ps1` tạo ZIP từ bản dựng Windows và mã nguồn, giải nén thử trong thư mục tạm, so từng tệp và kiểm nội dung EXE phục vụ qua cổng 4291. Nhật ký kiểm gói nằm ở thư mục evidence cạnh ZIP gốc.

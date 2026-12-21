@@ -12,6 +12,7 @@ export const characters=[
 export function person(i:number,bond:number,age:number){
   return {age:age+[27,0,4,0,1][i],trust:bond,respect:Math.round((bond+60)/2),conflict:0,
     affection:bond,progress:0,awayUntil:0,news:'',wins:0,
+    milestones:[] as {month:number,line:string}[],
     memories:[] as {month:number,line:string}[]}
 }
 export function remember(v:Tie,month:number,line:string){
@@ -33,6 +34,22 @@ export function updatePeople(p:Bio,ties:Tie[],n:number,move:Move,target:number,i
     v.conflict=clamp(v.conflict+(missed?14:repair?-32:listens?-16:met?-6:drift&&i===3?4:-1))
     if(met&&v.conflict>=50)v.bond=clamp(v.bond-3)
     if(met||missed)remember(v,n,v.memory)
+    let milestone=''
+    if(i===1&&move==='team')milestone='Cùng làm bản thử'
+    if(i===1&&v.missed>=2&&!met&&v.progress>=20&&!v.milestones.some(e=>e.line==='Mời cộng sự mới')){
+      milestone='Mời cộng sự mới'
+      news.push(p.people[i]+' đã mời một cộng sự cùng làm dự án.')
+    }
+    if(i===1&&p.rules&&missed&&v.milestones.at(-1)?.line==='Cùng làm bản thử'&&move!=='launch'&&n===2){
+      milestone='Lỡ buổi làm chung đã hẹn'
+      v.trust=clamp(v.trust-4)
+      v.conflict=clamp(v.conflict+5)
+    }
+    if(i===3&&move==='promise')milestone='Về chung một nhà'
+    if(i===3&&move==='family')milestone='Đón con'
+    if(i===3&&move==='split')milestone='Chia tay'
+    if(repair)milestone='Đã trò chuyện để hàn gắn'
+    if(milestone&&v.milestones.at(-1)?.line!==milestone)v.milestones=[...v.milestones,{month:n,line:milestone}]
     if(n%12===0)v.age++
     const luck=roll(i)
     const wasAway=v.awayUntil===n
@@ -49,6 +66,7 @@ export function updatePeople(p:Bio,ties:Tie[],n:number,move:Move,target:number,i
       if(i===3&&v.known)v.conflict=clamp(v.conflict+12)
     }
     if(v.known&&v.news){
+      if(v.news===friend.away||wasAway)v.milestones=[...v.milestones,{month:n,line:v.news}]
       const item=p.people[i]+' '+v.news+'.'
       remember(v,n,item)
       news.push(item)
@@ -67,7 +85,11 @@ export function response(move:Move,i:number,t:Tie){
     '“Có người ủng hộ, mình dám mở buổi gặp đầu tiên rồi.”'][i]
   if(move==='promise')return '“Vậy mình cùng xây một mái nhà nhé.”'
   if(move==='family')return '“Từ tháng này, mình chia nhau những buổi trông con nhé.”'
-  if(move==='reunion')return '“Đọc lại những tin nhắn cũ, mình đã muốn gọi cho bạn nhiều lần.”'
+  if(move==='reunion'&&i!==1)return '“Đọc lại những tin nhắn cũ, mình đã muốn gọi cho bạn nhiều lần.”'
+  if(i===1&&move==='reunion'&&t.milestones.some(e=>e.line==='Cùng làm bản thử'))
+    return '“Tớ vẫn giữ phác thảo của lần đầu hai đứa cùng làm.”'
+  if(i===1&&move==='meet1'&&t.milestones.some(e=>e.line==='Mời cộng sự mới'))
+    return '“Hôm nào tớ giới thiệu cậu với nhóm mới nhé?”'
   if(t.conflict>=55)return '“Mình vẫn còn buồn về những lần lỡ hẹn.”'
   return ''
 }

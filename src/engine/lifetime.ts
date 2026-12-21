@@ -1,3 +1,4 @@
+import {schedule,type Terms} from '../domain/conditions.ts'
 import type {Bio} from '../domain/biography.ts'
 import {chance,encounter,label,type Move,type Situation} from './encounters.ts'
 import {processMonth,focus,temperament} from './innerLife.ts'
@@ -7,27 +8,46 @@ import {available,clamp,connect,network,phoneOnly} from './relationships.ts'
 
 export type Place='friends'|'desk'|'work'|'walk'|'home'|'phone'
 export type Month=Situation & {
+  refunds?:{due:number,amount:number}[],contract?:Terms,origin?:number,beforePay?:number,oneTime?:number,childOffset:number,
   earned:number,spent:number,practice:number,load:number,completed:number,
   sleep:number,reply:string,contact:number,place:Place,story:string,
   reasons:string[],last:Move|null,bonus:number,achievements:string[]
 }
 export const rank=(skill:number)=>['Mới bắt đầu','Có nền tảng','Thành thạo','Vững nghề','Chuyên sâu'][[100,360,900,2000].filter(v=>skill>=v).length]
 export function begin(p:Bio,custom:boolean):Month{
-  return {n:0,inner:temperament(p),married:false,childAt:-1,retired:false,unemployed:0,news:[],role:p.role,home:false,mind:{energy:p.energy,stress:p.stress,drive:72,joy:68},ties:network(p),
+  return {n:0,inner:temperament(p),married:p.status==='married',childAt:p.childAge===undefined?-1:0,childOffset:(p.childAge??0)*12,retired:false,unemployed:0,news:[],role:p.role,home:false,mind:{energy:p.energy,stress:p.stress,drive:72,joy:68},ties:network(p),
     earned:0,spent:0,cash:p.savings,skill:0,practice:0,load:0,completed:0,sleep:p.sleep,
     streak:0,studied:0,graduate:false,project:0,reply:'',contact:custom?-1:1,place:custom?'home':'friends',story:'Điểm bắt đầu',
     reasons:[],last:null,bonus:0,achievements:[],custom}
 }
-export function advance(p:Bio,s:Month,m:Move):Month{
+export function advance(p:Bio,s:Month,m:Move,revision?:Terms):Month{
+  const option=m==='pathA'?0:m==='pathB'?1:-1
+  const nextTerms=revision??(option>=0?p.options?.at(option):undefined)
+  const contract=nextTerms??s.contract
+  const origin=nextTerms?s.n:s.origin
+  const timing=schedule(contract??{},s.n+1-(origin??0))
+  const active=timing.active?contract:undefined
+  if(active?.priority!==undefined)p={...p,priority:active.priority}
   const event=encounter(p,s)
   const n=s.n+1
+  // A refund belongs to a paid deposit even if a later decision replaces its contract.
+  const refunds=(s.refunds??[]).filter(item=>item.due>n)
+  let returned=(s.refunds??[]).reduce((sum,item)=>sum+(item.due===n?item.amount:0),0)
+  if(timing.upfront&&contract?.deposit&&contract.refund){
+    const due=(origin??0)+contract.refund
+    if(due===n)returned+=contract.deposit
+    else refunds.push({due,amount:contract.deposit})
+  }
   const routes:Partial<Record<Move,number>>={pathA:p.routes[0],pathB:p.routes[1],accept:1,
     exchange:4,travel:4,job:1,graduate:1,leave:3,retire:3,college:0,startup:2}
   const route=routes[m]
   const retired=m==='retire'||s.retired&&(route===undefined||route===5)
   const married=m==='promise'||s.married&&m!=='split'
   const childAt=m==='family'?n:s.childAt
-  const raising=childAt>=0&&n-childAt<216
+  const childMonths=n-childAt+s.childOffset
+  const raising=childAt>=0&&childMonths<216
+  const care=raising?(childMonths<60?14:6)*(p.careShare??100)/100:0
+  const transit=(active?.commute??0)*(active?.trips??10)/60
   let role=route===undefined||route===5?s.role:route
   const rest=m==='parent'||m==='reflect'||m==='relax'||m==='hobby'||role===3&&(m==='normal'||route===3)
   const extra=m==='work'||m==='freelance'
@@ -35,18 +55,19 @@ export function advance(p:Bio,s:Month,m:Move):Month{
   const studying=m==='study'||m==='retry'||m==='mentor'||route===0
   const reasons:string[]=[]
   let story=label(p,m)
-  const option=m==='pathA'?0:m==='pathB'?1:-1
   const socialChoice=option>=0?p.alternatives.at(option)!:''
   const person=/gia đình|bố|mẹ/iu.test(socialChoice)?0:/tình yêu|người yêu/iu.test(socialChoice)&&s.ties[3].known?3:1
   const contacts:Partial<Record<Move,number>>={team:1,care:1,help:0,date:3,accept:2,mentor:2,reunion:1,family:3,promise:3}
   const direct=/^(meet|listen|repair)/.test(m)
   const target=direct?Number(m.at(-1)):route===5?person:contacts[m]??-1
-  const remote=role===4&&target>=0&&target!==4
+  const remote=(role===4&&target>=0&&target!==4)||!!active?.away&&(target===0||target===3)
   const call=target>=0&&phoneOnly(s.ties[target],target,s.n,event.who,remote)
   const together=target>=0&&!call
   const home=s.home||m==='move'
   const pressure=extra||s.mind.stress>=65
-  const social=connect(s.ties,s.n,target,event.who,pressure,story,remote)
+  const excused=p.rules&&(m==='decline'||m==='loss'||m==='surprise')
+  const inviter=excused?-1:event.who
+  const social=connect(s.ties,s.n,target,inviter,pressure,story,remote)
   const ties=social.ties
   if(m==='care'){
     ties[1].bond=Math.min(100,ties[1].bond+6)
@@ -58,7 +79,13 @@ export function advance(p:Bio,s:Month,m:Move):Month{
     ties[3].bond=20
     social.reply=''
   }
-  const news=updatePeople(p,ties,n,m,target,event.who,i=>chance(p,s.n,900+i*281))
+  if(excused&&event.who>=0&&ties[event.who].known){
+    const tie=ties[event.who]
+    tie.memory=m==='decline'?'Đã báo bận trước cuộc hẹn':'Hoãn hẹn vì biến cố'
+    remember(tie,n,tie.memory)
+    social.reply=m==='decline'?'“Cảm ơn đã báo trước. Mình hẹn dịp khác nhé.”':'“Cứ lo xong chuyện của bạn trước nhé.”'
+  }
+  const news=updatePeople(p,ties,n,m,target,inviter,i=>chance(p,s.n,900+i*281))
   if(m==='parent')social.support+=8
   if(m==='split'){
     ties[3].trust=Math.min(28,ties[3].trust)
@@ -71,24 +98,33 @@ export function advance(p:Bio,s:Month,m:Move):Month{
     if(m.startsWith('listen'))social.support+=3
     reasons.push((call?'Gọi cho ':'Gặp ')+p.people[target]+' giúp giảm áp lực trong tháng.')
   }
-  if(target!==event.who&&event.who>=0&&ties[event.who].known&&m!=='split'){
+  if(!excused&&target!==event.who&&event.who>=0&&ties[event.who].known&&m!=='split'){
     reasons.push('Bỏ lỡ lời mời của '+p.people[event.who]+'.')
   }
   const streak=extra?s.streak+1:0
-  const sleep=Math.max(5,Math.min(10,p.sleep+(rest?1:0)-(extra?1:0)))
+  const nightCare=raising&&childMonths<24&&p.rules?care/14:0
+  const sleep=Math.max(5,Math.min(10,p.sleep+(rest?1:0)-(extra?1:0)-nightCare))
+  if(nightCare)reasons.push('Ca chăm con nhỏ giảm '+nightCare.toLocaleString('vi-VN')+' giờ ngủ mỗi đêm trong lịch mẫu.')
   const planned=[18,2,12,2,24][role]+(building||studying?10:0)
   const core=[14,40,26,0,10][role]
   const efficiency=focus(s.mind,s.inner)
-  const practice=Math.round(Math.max(0,planned-(rest?5:0)-(extra?4:0))*4*efficiency)
-  const load=core+practice/4+(extra?16:0)+(target>=0?2:0)+(m==='care'?6:0)+(raising?n-childAt<60?14:6:0)
+  const practice=active?.practice!==undefined?Math.round(active.practice/60*4*efficiency):Math.round(Math.max(0,planned-(rest?5:0)-(extra?4:0))*4*efficiency)
+  const load=core+practice/4+(extra?16:0)+(target>=0?2:0)+(m==='care'?6:0)+care+transit+(active?.meetings??0)/2
+  if(transit)reasons.push('Đi lại '+transit.toLocaleString('vi-VN')+' giờ mỗi tuần.')
+  if(active?.meetings){
+    social.support+=Math.min(6,active.meetings)
+    reasons.push(active.meetings+' buổi liên hệ người thân trong tháng, dự kiến 2 giờ mỗi buổi.')
+  }
   const skill=s.skill+Math.round(practice*(home?1.1:1)*(m==='team'?1.12:m==='mentor'?1.35:1))
   const trusted=s.ties[2].bond>=70&&s.ties[2].trust>=55
   const priorBonus=s.role===1?s.bonus:0
   const bonus=role!==1?0:m==='accept'?Math.max(priorBonus,trusted?20:10):priorBonus
   const rate=retired?.35:[.4,1+bonus/100,.36+Math.min(1.15,s.skill/1250),0,.25][role]
   const sideJob=extra?Math.round(p.salary*.32*efficiency):0
-  let earned=Math.round(p.salary*rate)+sideJob
-  let spent=p.bills+(raising?2000:0)+(home?1000:0)+(role===4?2000:0)
+  const baselineIncome=Math.round(p.salary*rate)+sideJob
+  let earned=s.unemployed&&role===3?sideJob:active?.income??baselineIncome
+  let spent=(active?.costs??p.bills)+timing.upfront+(raising?2000:0)+(home?1000:0)+(role===4?2000:0)
+  if(timing.upfront)reasons.push('Trả trước '+(timing.upfront*1000).toLocaleString('vi-VN')+' ₫ trước kỳ lương.')
   if(m==='move'&&!s.home)spent+=6000
   if(role===4&&s.role!==4)spent+=8000
   if(role===2&&s.role!==2)spent+=2000
@@ -104,12 +140,12 @@ export function advance(p:Bio,s:Month,m:Move):Month{
   if(m==='promise')milestones.push('Kết hôn với '+p.people[3])
   if(m==='family')milestones.push('Đón con về nhà')
   if(m==='retire')milestones.push('Nghỉ hưu')
-  if(raising)reasons.push('Nuôi con cần 2 triệu đồng và '+(n-childAt<60?14:6)+' giờ mỗi tuần.')
+  if(raising)reasons.push('Nuôi con cần 2 triệu đồng và '+care+' giờ mỗi tuần.')
   if(m==='freelance')milestones.push('Có thu nhập từ '+p.hobby)
   // One common random draw per calendar month, independent of the order of branch evaluation.
   const market=chance(p,s.n,313)
   let unemployed=role===3&&!retired?s.unemployed:0
-  if(s.n>=3&&m!=='loss'&&m!=='win'){
+  if(!active?.fixed&&s.n>=3&&m!=='loss'&&m!=='win'){
     if(role===1&&s.role===1&&market<.018&&m!=='accept'){
       role=3
       unemployed=n
@@ -146,7 +182,8 @@ export function advance(p:Bio,s:Month,m:Move):Month{
     story=success?'Bạn đã qua kỳ thi lại.':'Lần thi này bạn vẫn thiếu vài điểm.'
     if(success)milestones.push('Vượt qua kỳ thi')
   }
-  if(m==='accept')story=bonus===20?'Đồng nghiệp giới thiệu bạn vào vị trí có lương cao hơn mức cơ bản 20%.':'Bạn nhận vị trí mới với mức lương cao hơn mức cơ bản 10%.'
+  if(m==='accept'&&active?.income!==undefined)story='Nhận việc mới với thu nhập theo điều kiện riêng của nhánh.'
+  else if(m==='accept')story=bonus===20?'Đồng nghiệp giới thiệu bạn vào vị trí có lương cao hơn mức cơ bản 20%.':'Bạn nhận vị trí mới với mức lương cao hơn mức cơ bản 10%.'
   if(role===2&&s.role!==2)reasons.push('Đầu tư ban đầu cho việc tự kinh doanh hết 2 triệu đồng.')
   if(role===4&&s.role!==4)reasons.push('Chi 8 triệu để đi du học. Sinh hoạt tăng 2 triệu mỗi tháng.')
   if(home)reasons.push((s.home?'':'Chi 6 triệu để chuyển nhà. ')+'Chỗ ở mới tốn thêm 1 triệu mỗi tháng, hiệu quả luyện tập tăng 10%.')
@@ -160,13 +197,17 @@ export function advance(p:Bio,s:Month,m:Move):Month{
   if(role===4&&s.role!==4)milestones.push('Bắt đầu du học')
   if(m==='date')milestones.push('Hẹn hò với '+p.people[3])
   if(rank(skill)!==rank(s.skill))milestones.push(rank(skill)+' · '+p.goal)
+  earned+=returned
+  if(returned)reasons.push('Nhận lại cọc '+(returned*1000).toLocaleString('vi-VN')+' ₫.')
+  const beforePay=s.cash-timing.upfront
+  if(beforePay<0&&timing.upfront)reasons.unshift('Thiếu '+(-beforePay*1000).toLocaleString('vi-VN')+' ₫ trước kỳ lương.')
   const profit=earned-spent
   const cash=s.cash+profit
-  const lonely=!ties.some(v=>v.known&&v.bond>=40&&n-v.last<=2)
-  const mind=reflect(p,s.mind,{load,sleep,support:social.support,rest,short:cash<0,
+  const lonely=!active?.meetings&&!ties.some(v=>v.known&&v.bond>=40&&n-v.last<=2)
+  const mind=reflect(p,s.mind,{load,sleep,support:social.support,rest,short:cash<0||beforePay<0&&timing.upfront>0,
     practice,profit,surprise:setback?24:0,success,lonely})
   const conflict=Math.max(0,...ties.filter(v=>v.known).map(v=>v.conflict))
-  const missed=event.who>=0&&target!==event.who&&s.ties[event.who].known&&m!=='split'?p.people[event.who]:''
+  const missed=!excused&&event.who>=0&&target!==event.who&&s.ties[event.who].known&&m!=='split'?p.people[event.who]:''
   const inner=processMonth(p,s.inner,{m,success,setback,rest,training:building||studying,missed,
     lonely,support:social.support,stress:mind.stress,conflict})
   mind.joy=clamp(mind.joy+(m==='hobby'?9:0)-Math.max(0,inner.loneliness-35)*.21-inner.regret*.08)
@@ -175,6 +216,7 @@ export function advance(p:Bio,s:Month,m:Move):Month{
   if(inner.loneliness>35)reasons.push('Thiếu kết nối làm giảm mức hài lòng dù thu nhập có thể tăng.')
   if(conflict>25)reasons.push('Căng thẳng với người thân khiến bạn thêm áp lực.')
   if(m==='reflect')reasons.push('Nhìn lại chuyện cũ giúp bớt trì hoãn và tiếc nuối.')
+  if(inner.setbacks>=2&&setback)reasons.push('Sau '+inner.setbacks+' lần vấp ngã, bạn có thể nhờ góp ý, dành một tháng thử lại hoặc nghỉ ngơi.')
   if(missed)reasons.push('Bạn còn nghĩ tới cuộc hẹn với '+missed+'.')
   if(cash<0&&s.cash>=0)milestones.push('Lần đầu thiếu tiền trong đợt này')
   if(s.cash<0&&cash>=0)milestones.push('Đã bù hết khoản thiếu')
@@ -191,10 +233,11 @@ export function advance(p:Bio,s:Month,m:Move):Month{
   const place:Place=m==='parent'?'walk':call?'phone':together?'friends':rest?'walk':extra||m==='job'||m==='normal'&&role===1?'work':
     studying||building||m==='launch'||role===0||role===4?'desk':'home'
   const contact=target>=0?target:event.who
-  return {n,inner,news,married,childAt,retired,unemployed,studied,graduate,role,home,mind,ties,cash,earned,spent,skill,practice,load,completed,sleep,streak,project,
+  return {n,inner,refunds,contract,origin,beforePay,oneTime:timing.upfront,childOffset:s.childOffset,news,married,childAt,retired,unemployed,studied,graduate,role,home,mind,ties,cash,earned,spent,skill,practice,load,completed,sleep,streak,project,
     reply:social.reply,contact,place,story,reasons,last:m,bonus,achievements:milestones,custom:s.custom}
 }
 export function automatic(p:Bio,s:Month,strategy:string):Move{
+  if(s.contract?.priority!==undefined&&schedule(s.contract,s.n+1-(s.origin??0)).active)p={...p,priority:s.contract.priority}
   if(strategy==='work'||strategy==='study'||strategy==='normal'||strategy==='build')return strategy
   if(s.unemployed)return s.ties[2].trust>=60?'accept':'job'
   if(s.retired)return s.n%2?'hobby':'meet0'

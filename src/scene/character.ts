@@ -47,6 +47,7 @@ export function character(parent:T.Group,k:Kit){
       segment(second,tip.position.clone())
     }
   }
+  const lips=ball(head,'#913e37',0,-.095,.381,.048,.024,.012)
   const smile=group(head,0,-.099,.379)
   for(const sign of [-1,1]){
     k.line(smile,'#9a4536',vec(0,-.011,0),vec(.049*sign,.006,-.004),.009)
@@ -116,7 +117,7 @@ export function character(parent:T.Group,k:Kit){
   }
   k.line(glasses,'#765142',vec(-.047,.054,.406),vec(.047,.054,.406),.012)
   const silver=new T.Color('#d6d0c9')
-  function pose(state:Pose,look:number,person?:{hair:number,skin:number,age:number,energy:number,stress:number,joy:number,guest:boolean,calling?:boolean,pushing?:boolean}){
+  function pose(state:Pose,look:number,person?:{hair:number,skin:number,age:number,energy:number,stress:number,joy:number,guest:boolean,calling?:boolean,pushing?:boolean,conversation?:boolean,drawing?:boolean,tension?:number}){
     const strain=person?Math.max(0,(person.stress-person.energy*.6)/100):0
     glasses.visible=!!person&&person.age>=48&&!state.sleeping
     phones.visible=!person?.guest&&!person?.calling&&!glasses.visible&&!state.sleeping
@@ -136,7 +137,13 @@ export function character(parent:T.Group,k:Kit){
     const stretch=blend((beat-8)/1.12)-blend((beat-10.3)/1.43)
     const idle=walking||working||sleeping?0:1
     const relax=idle*sit*stretch
-    const wave=person?.calling?0:idle*lookUp*(1-readingWeight)*(1-strain)
+    const talking=!!person?.conversation
+    const speaking=talking&&Math.sin(seconds*Math.PI/3.25)>0
+    const glance=person?.drawing?.5+.5*Math.cos(seconds*1.48):0
+    const hesitant=(person?.tension??0)/100
+    lips.visible=speaking
+    lips.scale.y=.024*(1+.5*Math.sin(17*seconds))
+    const wave=person?.calling||talking?0:idle*lookUp*(1-readingWeight)*(1-strain)
     const workCycle=(1-Math.cos(seconds*1.7))*.5
     const strideAngle=2*Math.PI*distance/.66
     const bob=walking?.022*Math.cos(2*strideAngle):.011*breath
@@ -152,6 +159,11 @@ export function character(parent:T.Group,k:Kit){
     head.rotation.x=strain*.18+.14*sit+.035*Math.cos(phase*.85)-.21*wave+.24*readingWeight+(working?.159:0)
     head.rotation.y=.077*Math.sin(phase*.5)+.45*wave-(working?.29*Math.cos(seconds*1.7):0)
     head.rotation.z=.073*Math.sin(seconds*1.07)+.125*wave
+    if(talking){
+      head.rotation.y+=(person?.guest?-1:1)*(.32-.33*hesitant)
+      head.rotation.x+=glance*.43+(speaking?.044:.1)*Math.sin(4*seconds)+hesitant*.19
+      eyes.position.x=.022*Math.cos(1.2*seconds)
+    }else eyes.position.x=0
     if(sleeping)head.rotation.set(.18,.81,.065)
     shade.visible=sit<.8&&!sleeping
     apron.visible=working
@@ -171,8 +183,12 @@ export function character(parent:T.Group,k:Kit){
       const reach=vec(.143*side+.045*Math.cos(seconds*3),1.022+.028*Math.sin(phase*4+side),.564+.036*Math.sin(phase+side))
       wrist.lerp(reach,sit)
       if(person&&state.outdoor&&!working&&!walking&&side===-1){
-        const gesture=Math.max(0,Math.sin(seconds*.967))
+        const gesture=(talking&&!speaking?.15:1)*Math.max(0,Math.sin(seconds*.967))
         wrist.lerp(vec(-.33,y+.33+.07*Math.cos(5*seconds),.48),gesture)
+      }
+      if(talking&&side===(person?.guest?-1:1)){
+        const extend=person?.drawing?glance:Math.max(0,Math.cos(seconds*.97))**2
+        wrist.lerp(vec(.16*side,1.08,.51),extend)
       }
       if(working)wrist.set(mug.position.x+side*.125,mug.position.y-.014,mug.position.z)
       if(state.reading)wrist.lerp(vec(pages.position.x+side*.283,pages.position.y-.055,.538),readingWeight)

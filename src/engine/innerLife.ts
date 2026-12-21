@@ -47,7 +47,7 @@ export function processMonth(p:Bio,a:Inner,f:Experience){
   else if(f.missed&&p.priority===0)voice='Mình vẫn nghĩ về lời hẹn với '+f.missed+'.'
   else if(talking)voice='Có người lắng nghe, mình thấy nhẹ lòng hơn.'
   else if(passion)voice='Lúc làm điều mình thích, mình quên cả nhìn đồng hồ.'
-  else if(fear>55)voice='Điều làm mình chần chừ nhất là “'+p.worry.toLowerCase()+'”.'
+  else if(fear>55&&p.worry!=='Chưa cung cấp')voice='Điều làm mình chần chừ nhất là “'+p.worry.toLowerCase()+'”.'
   else if(series>=3)voice='Đều đặn '+series+' tháng rồi. Bắt đầu dễ hơn hồi trước.'
   else if(f.rest)voice='Một khoảng lặng cũng đáng giá.'
   return {resilience,confidence,fear,loneliness,regret,discipline,delay,series,setbacks,

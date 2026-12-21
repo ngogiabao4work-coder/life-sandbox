@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
     const content=await readFile(new URL('./dist'+file,import.meta.url))
     res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-cache',
       'Content-Security-Policy':"default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'",
-      'X-Life-Sandbox':'4.0.0'})
+      'X-Life-Sandbox':'4.1.0'})
     res.end(content)
   }catch{res.writeHead(404);res.end()}
 })
@@ -24,7 +24,7 @@ function open(){
   if(process.argv.includes('--open'))spawn('explorer.exe',[address],{windowsHide:true})
 }
 server.on('error',async e=>{
-  if(e.code==='EADDRINUSE'&&(await fetch(address)).headers.get('X-Life-Sandbox')==='4.0.0')open()
+  if(e.code==='EADDRINUSE'&&(await fetch(address)).headers.get('X-Life-Sandbox')==='4.1.0')open()
   else throw e
 })
 server.listen(port,'127.0.0.1',open)

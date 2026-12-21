@@ -154,11 +154,21 @@ export function neighborhood(parent:T.Group,k:Kit){
     actor.root.rotation.y=point.yaw
     actor.root.scale.setScalar(scale)
     actor.pose({...pose,seconds:pose.seconds+offset,distance:(pose.distance-offset)/scale},coat,
-      {...state.look,age,hair:coat%3,guest:true,calling:false})
+      {...state.look,age,hair:coat%3,guest:true,pushing:false,conversation:false,calling:false})
   }
+  const walker=character(root,kit())
   function animate(state:Snapshot,pose:Pose){
     penthouse.visible=state.home||state.awards>=2
     const companion=state.companion
+    const distance=pose.seconds*.8+state.season*1.71
+    const point=route(distance)
+    walker.root.visible=Math.hypot(point.x-pose.x,point.z-pose.z)>2.7
+    if(walker.root.visible){
+      walker.root.position.set(point.x,0,point.z)
+      walker.root.rotation.y=point.yaw
+      walker.root.scale.setScalar(.86)
+      walker.pose({...pose,distance:distance/.86},2,{age:36,hair:1,skin:1,energy:68,stress:28,joy:65,guest:true})
+    }
     person.root.visible=!!companion
     if(companion)walk(person,state,pose,1.24,companion.coat,companion.age,.98)
     carriage.root.visible=state.childAge>=0&&state.childAge<2

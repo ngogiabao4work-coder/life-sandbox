@@ -5,6 +5,7 @@ import './ui/simple.css'
 import './ui/futures.css'
 import './ui/storylife.css'
 import './ui/chapters.css'
+import './ui/handheld.css'
 import {world} from './scene/world.ts'
 import {btn,$} from './ui/components.ts'
 

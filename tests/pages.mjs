@@ -34,6 +34,7 @@ async function play(width, height, mobile) {
       const el = document.querySelector(selector)
       return el.scrollWidth <= el.clientWidth + 1
     })))
+    if(await page.locator('[data-go="angles"]').isVisible())await go('angles')
     await go('town')
     const first = await canvas.screenshot()
     assert.ok(!first.equals(await canvas.screenshot()), '3D scene should animate')
