@@ -1,6 +1,6 @@
 # Life Sandbox Web 4.1 · Kết quả kiểm tra
 
-Dữ liệu giả lập. Mốc so sánh 4.0 ở commit 2dd2078. Các phép đo mới dùng Chrome 159.0.8154.108 trên Windows, Playwright, WebGL 2 và SwiftShader. Hạt chuẩn 1789, tháng bắt đầu 12/2026. [Tiêu chí gốc](LIFE_SANDBOX_4.1.md)
+Bản dựng sạch qua 60 phép thử tự động và 5 bộ kiểm tra trình duyệt với dữ liệu giả lập. Mốc so sánh 4.0 ở commit 2dd2078. Các phép đo mới dùng Chrome 159.0.8154.108 trên Windows, Playwright, WebGL 2 và SwiftShader. Hạt chuẩn 1789, tháng bắt đầu 12/2026. [Tiêu chí gốc](LIFE_SANDBOX_4.1.md)
 
 ## Dùng điện thoại
 
@@ -29,7 +29,7 @@ Trong lần đo đầu ở 320 px có hai nút rộng 42,44 và 39,34 px. Sau s�
 | U01–U04 | Đo ở bảng trên. Chạm mép nút, xoay màn hình với tên dài, đóng mở bản nháp, thử phím Enter, Escape và giảm chuyển động. Còn kiểm tra bàn phím ảo, phóng chữ, VoiceOver, TalkBack và cử chỉ trên máy thật. |
 | T01–T03 | [Luồng truyện](tests/story.mjs), [cây](src/storage/lifetree.ts) và [thử tải](tests/stress41.mjs). Lùi tháng, đổi hướng, ghim, đảo cột, gặp hai phiên bản, tua 120 tháng, đủ 5.000 bước, nạp lại và kiểm tra giới hạn tuổi. Cần đánh giá khả năng tìm mốc bằng tay trên cây rất rộng. |
 | P01–P03 | [Tâm lý](tests/chapters.test.ts) và ca hồi quy kiểm tra ứng phó, tên trùng, liên hệ từ xa, chăm con, báo bận, biến cố và thất hứa. Sau khi sửa, lời mời xem bản vẽ của cộng sự mới xuất hiện 1 lần thay cho 19 lần khi chọn làm thêm 120 tháng. |
-| G01–G03 | Chuyển cảnh, hình ảnh thay đổi theo thời gian, tiếp tục chọn khi mất WebGL rồi phục hồi. Một canvas sau 20 vòng đi phố, trở về và xem nhà. Tại các lần đo 5, 15 và 25 vòng đều có 820 buffer, 13 texture và 16 chương trình WebGL. P95 phần JavaScript mở bảng và đổi cảnh là 21,6 ms trong lượt thử giảm chuyển động. Còn đo tiếp xúc tay, chân theo từng khung, độ trễ tới khung hiển thị, pin, nhiệt và FPS trên máy thật. |
+| G01–G03 | Chuyển cảnh, hình ảnh thay đổi theo thời gian, tiếp tục chọn khi mất WebGL rồi phục hồi. Một canvas sau 20 vòng đi phố, trở về và xem nhà. Tại các lần đo 5, 15 và 25 vòng đều có 820 buffer, 13 texture và 16 chương trình WebGL. P95 phần JavaScript mở bảng và đổi cảnh là 23,3 ms trong lượt thử giảm chuyển động. Khi xoay màn hình trong lúc nhập, bản 8ffa791 xóa khung WebGL và chờ đóng bảng mới vẽ lại. Phép thử đo kích thước khung vẽ cuối đã bắt được lỗi đó. Bản sửa vẽ lại ngay từ mốc và thời gian cũ. Còn đo tiếp xúc tay, chân theo từng khung, độ trễ tới khung hiển thị, pin, nhiệt và FPS trên máy thật. |
 | S01–S04 | Kiểm tra bản cũ, tệp sai mốc, nhập có xem trước, chặn ghi, hai thẻ xung đột, lưu việc theo nhánh, nạp lại và mất mạng giữa phiên. Khi ngoại tuyến ứng dụng báo cần kết nối để mở công cụ khác. Mở mới cần mạng. Còn thử chuyển giữa hai thiết bị thật. |
 
 [Thử tải](tests/stress41.mjs) chạy 30 quỹ đạo × 120 tháng. Với Minh, số tiêu đề riêng theo thứ tự cân bằng, làm thêm, học, làm dự án, giữ nhịp là 36, 31, 32, 33, 32. Tần suất lớn nhất tương ứng 12, 16, 11, 10, 12. Chuỗi trùng liên tiếp dài nhất theo lựa chọn có sẵn, người mời, hành động, nơi, lời kể, thành tựu và biến động tiền là 2 tháng, hạt 492, tuổi 65, vai trò nghỉ, chiến lược làm thêm.

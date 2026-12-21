@@ -50,6 +50,8 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
   const film=document.querySelector<HTMLElement>('#film')
   let oldPlan:Plan|undefined,lastWeek=-1,slow=0,lost=false,marks=''
   const settings={mode:0,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,eco:false,outfit:0,weather:0}
+  let previous:Snapshot|undefined
+  let previousTime=0
   function resize(){
     width=host.clientWidth;height=host.clientHeight
     footer=transport?.offsetHeight?height-transport.offsetTop:film?.offsetHeight?height-film.offsetTop:0
@@ -57,6 +59,8 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
     renderer.setPixelRatio(settings.eco?.83:Math.min(width<600?1.35:1.55,devicePixelRatio))
     renderer.setSize(width,height)
     dirty=true
+    // Resizing clears the drawing buffer even while a modal has paused animation.
+    if(previous&&!document.hidden)show(previous,previousTime)
   }
   const observer=new ResizeObserver(resize)
   observer.observe(host)
@@ -93,7 +97,6 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
     const cloudy=settings.weather===2||settings.weather===0&&climate(r,t).rainy
     paint(pose,w,cloudy,fraction)
   }
-  let previous:Snapshot|undefined
   function show(state:Snapshot,elapsed:number){
     if(!width||!height||lost)return
     if(previous===state&&!dirty&&settings.reduced)return
@@ -102,6 +105,7 @@ export function world(host:HTMLElement,open:((name:string)=>void)|null,failure:(
       home.decorate(state.home,state.awards)
       previous=state
     }
+    previousTime=elapsed
     minute=state.minute
     const time=settings.reduced?0:elapsed
     paint(state.town?outing(state,time):state.pose(time),width,state.rain,state.progress,state)

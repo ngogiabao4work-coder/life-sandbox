@@ -22,6 +22,16 @@ async function tap(key){
 const settle=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
 const shot=name=>page.screenshot({path:join(tmpdir(),'sandbox41-'+name+'.png')})
 try{
+  await page.addInitScript(()=>{
+    const proto=WebGL2RenderingContext.prototype
+    for(const key of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){
+      const draw=proto[key]
+      proto[key]=function(...args){
+        window.lastPaint=[this.canvas.width,this.canvas.height]
+        return draw.apply(this,args)
+      }
+    }
+  })
   await page.goto(url)
   await page.waitForSelector('#scene canvas')
   await page.evaluate(()=>document.fonts.ready)
@@ -82,6 +92,10 @@ try{
   assert.equal(await field('status').inputValue(),'3')
   await field('name').fill('Test41 Nguyễn Thị Khánh Huyền')
   await page.setViewportSize({width:740,height:360})
+  await settle()
+  assert.ok(await page.locator('#scene canvas').first().evaluate(canvas=>
+    canvas.width===window.lastPaint[0]&&canvas.height===window.lastPaint[1]
+  ),'resize must repaint the paused 3D scene behind the sheet')
   await tap('close')
   await page.setViewportSize({width:360,height:740})
   await tap('new')
