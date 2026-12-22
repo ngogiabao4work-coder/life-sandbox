@@ -8,6 +8,20 @@ Thử một quyết định, tua lại và chọn hướng khác. Cây cuộc đ
 
 **Thử một quyết định của bạn** — Chọn **Tạo cuộc đời → Chuyển nơi ở → Xem gợi ý**. Mở từng hướng trong **Điều gì sẽ khác?** và nhập thu, chi, phí theo triệu đồng. Nếu hai hướng dùng chung cách tính, ứng dụng sẽ hỏi trước khi chạy đối chứng. Một tên thành phố tự nó chưa cho biết chi phí sống.
 
+### Chơi thử một tình huống chuyển nhà
+
+Giả sử bạn đang cân nhắc thuê phòng gần công ty. Nhập cùng mức thu nhập cho cả hai hướng để dễ thấy tác động của tiền thuê và phí chuyển nhà.
+
+| Khoản tiền mẫu | A · Ở lại | B · Chuyển nhà |
+| --- | ---: | ---: |
+| Thu nhập mỗi tháng | 15 triệu | 15 triệu |
+| Tổng chi mỗi tháng | 10 triệu | 12 triệu |
+| Phí ban đầu | 0 | 3 triệu |
+
+Nếu chỉ tính ba khoản này, tháng đầu A còn **5 triệu**, B còn **0 đồng**. Từ tháng thứ hai, B còn **3 triệu** mỗi tháng. Hãy so với kết quả trong mô phỏng, rồi thử giảm chi của B xuống 10 triệu. Lúc này khoản chênh lệch nào còn lại?
+
+Muốn cân nhắc cả thời gian đi lại, mở **So hai lịch sống → Xem một ngày** và kéo thanh giờ để xem cùng một thời điểm ở hai phương án.
+
 ![Chơi trên điện thoại xoay ngang](evidence/sandbox41-740.png)
 
 [Xem giao diện dọc](evidence/sandbox41-360.png) · [Kết quả kiểm thử và giới hạn 4.1](PROGRESS.md) · [Tiêu chí thiết kế](LIFE_SANDBOX_4.1.md)
